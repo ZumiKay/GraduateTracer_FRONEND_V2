@@ -67,7 +67,7 @@ export interface ApiRequestReturnType {
 
 /* -------------------------------- Constant -------------------------------- */
 const API_CONFIG = {
-  BASE_URL: import.meta.env.VITE_API_URL,
+  BASE_URL: import.meta.env.VITE_API_URL || "/v0/api",
   TIMEOUT: 10000,
   HEADERS: {
     "Content-Type": "application/json",

@@ -260,7 +260,7 @@ const ResponseTable: React.FC<ResponseTableProps> = ({
     mutationFn: async (response: ResponseListItem) => {
       const token = localStorage.getItem("accessToken");
       const fetchResponse = await fetch(
-        `${import.meta.env.VITE_API_URL}/response/${formId}/${response._id}/export/pdf`,
+        `${import.meta.env.VITE_API_URL || "/v0/api"}/response/${formId}/${response._id}/export/pdf`,
         {
           method: "GET",
           headers: {

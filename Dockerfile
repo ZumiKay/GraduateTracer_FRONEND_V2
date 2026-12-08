@@ -14,6 +14,16 @@ RUN npm ci
 # Copy project source code
 COPY . .
 
+# Build-time settings. .env is excluded from the image, so Vite reads these
+# instead. The default API path is same-origin: nginx forwards /v0/ to the
+# backend, which keeps auth cookies first-party.
+ARG VITE_API_URL=/v0/api
+ARG VITE_TURNSTILE_SITEKEY
+ARG VITE_ENV=PROD
+ENV VITE_API_URL=$VITE_API_URL \
+    VITE_TURNSTILE_SITEKEY=$VITE_TURNSTILE_SITEKEY \
+    VITE_ENV=$VITE_ENV
+
 # Build production bundles to dist/
 RUN npm run build
 
@@ -28,8 +38,13 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copy compiled static assets from builder stage
 COPY --from=builder /app/dist /usr/share/nginx/html
 
-# Copy custom Nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Nginx configuration as a template: the official image fills in ${BACKEND_URL}
+# when the container starts (only variables that are set get replaced)
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+
+# Where /v0/ requests are forwarded. The default is the backend service in
+# docker-compose; set it to the backend's URL when deploying elsewhere.
+ENV BACKEND_URL=http://backend:8000
 
 # Expose standard HTTP port
 EXPOSE 80

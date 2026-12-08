@@ -163,7 +163,7 @@ const NotificationSystem: React.FC<NotificationSystemProps> = ({
     // Fetch initial notifications
     fetchNotifications();
 
-    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4000/v0/api";
+    const apiUrl = import.meta.env.VITE_API_URL || "/v0/api";
     const sseUrl = `${apiUrl}/notifications/stream?ngrok-skip-browser-warning=true`;
 
     let eventSource: EventSource | null = null;

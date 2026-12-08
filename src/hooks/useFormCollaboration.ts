@@ -17,7 +17,7 @@ const useFormCollaboration = (formId?: string, enabled: boolean = true) => {
   useEffect(() => {
     if (!formId || !enabled || typeof EventSource === "undefined") return;
 
-    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:4000/v0/api";
+    const apiUrl = import.meta.env.VITE_API_URL || "/v0/api";
     const source = new EventSource(`${apiUrl}/form/${formId}/collab/stream`, {
       withCredentials: true,
     });
