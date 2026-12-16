@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">14.28% </span>
+                <span class="strong">19.14% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>5/35</span>
+                <span class='fraction'>9/47</span>
             </div>
         
             
@@ -256,30 +256,30 @@
 <a name='L191'></a><a href='#L191'>191</a>
 <a name='L192'></a><a href='#L192'>192</a>
 <a name='L193'></a><a href='#L193'>193</a>
-<a name='L194'></a><a href='#L194'>194</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">1x</span>
+<a name='L194'></a><a href='#L194'>194</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
@@ -316,7 +316,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -517,13 +517,13 @@ export default function <span class="fstat-no" title="function not covered" >Dat
   label = <span class="branch-0 cbranch-no" title="branch not covered" >"Select date range",</span>
 }: DateRangeSelector) {
   const parsedValue: RangeValue&lt;CalendarDate&gt; | null = <span class="cstat-no" title="statement not covered" >useMemo(<span class="fstat-no" title="function not covered" >() =</span>&gt; {</span>
-<span class="cstat-no" title="statement not covered" >    <span class="missing-if-branch" title="if path not taken" >I</span>if (!value?.start || !value?.end) <span class="cstat-no" title="statement not covered" >return null;</span></span>
+<span class="cstat-no" title="statement not covered" >    if (!value?.start || !value?.end) <span class="cstat-no" title="statement not covered" >return null;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >    try {</span>
       const start = <span class="cstat-no" title="statement not covered" >parseStringToCalendarDate(value.start);</span>
       const end = <span class="cstat-no" title="statement not covered" >parseStringToCalendarDate(value.end);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      <span class="missing-if-branch" title="if path not taken" >I</span>if (!start || !end) {</span>
+<span class="cstat-no" title="statement not covered" >      if (!start || !end) {</span>
 <span class="cstat-no" title="statement not covered" >        return null;</span>
       }
 &nbsp;
@@ -531,7 +531,7 @@ export default function <span class="fstat-no" title="function not covered" >Dat
       const comparison = <span class="cstat-no" title="statement not covered" >end.compare(start);</span>
 &nbsp;
       // Check for invalid prop values: end must be after or equal to start
-<span class="cstat-no" title="statement not covered" >      <span class="missing-if-branch" title="if path not taken" >I</span>if (comparison &lt; 0) {</span>
+<span class="cstat-no" title="statement not covered" >      if (comparison &lt; 0) {</span>
         // end is before start
 <span class="cstat-no" title="statement not covered" >        console.error(</span>
           "Invalid prop value: Start date is after end date",
@@ -581,20 +581,20 @@ export default function <span class="fstat-no" title="function not covered" >Dat
 &nbsp;
   const handleChange = <span class="cstat-no" title="statement not covered" >useCallback(</span>
 <span class="fstat-no" title="function not covered" >    (v</span>al: RangeValue&lt;DateValue&gt; | null) =&gt; {
-<span class="cstat-no" title="statement not covered" >      <span class="missing-if-branch" title="if path not taken" >I</span>if (readonly) <span class="cstat-no" title="statement not covered" >return;</span></span>
+<span class="cstat-no" title="statement not covered" >      if (readonly) <span class="cstat-no" title="statement not covered" >return;</span></span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      setSelectedDate(val as RangeValue&lt;CalendarDate&gt; | null);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >      <span class="missing-if-branch" title="if path not taken" >I</span>if (!val) {</span>
+<span class="cstat-no" title="statement not covered" >      if (!val) {</span>
 <span class="cstat-no" title="statement not covered" >        setErrorMessage("");</span>
 <span class="cstat-no" title="statement not covered" >        return;</span>
       }
 &nbsp;
       // Validate date range
-<span class="cstat-no" title="statement not covered" >      <span class="missing-if-branch" title="if path not taken" >I</span>if (val.start &amp;&amp; val.end) {</span>
+<span class="cstat-no" title="statement not covered" >      if (val.start &amp;&amp; val.end) {</span>
         const comparison = <span class="cstat-no" title="statement not covered" >val.end.compare(val.start);</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >        <span class="missing-if-branch" title="if path not taken" >I</span>if (comparison &lt; 0) {</span>
+<span class="cstat-no" title="statement not covered" >        if (comparison &lt; 0) {</span>
 <span class="cstat-no" title="statement not covered" >          setErrorMessage("Start date cannot be after end date");</span>
 <span class="cstat-no" title="statement not covered" >          return;</span>
         }
@@ -604,7 +604,7 @@ export default function <span class="fstat-no" title="function not covered" >Dat
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      try {</span>
         //?Date answer key is convert to string
-<span class="cstat-no" title="statement not covered" >        <span class="missing-if-branch" title="if path not taken" >I</span>if (val.start &amp;&amp; val.end) {</span>
+<span class="cstat-no" title="statement not covered" >        if (val.start &amp;&amp; val.end) {</span>
 <span class="cstat-no" title="statement not covered" >          onSelectionChange({</span>
             start: convertDateValueToString(val.start),
             end: convertDateValueToString(val.end),
@@ -649,7 +649,7 @@ export default function <span class="fstat-no" title="function not covered" >Dat
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-09-10T06:41:10.031Z
+                at 2026-12-16T08:30:11.165Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

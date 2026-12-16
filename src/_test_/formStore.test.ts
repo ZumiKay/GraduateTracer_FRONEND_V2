@@ -20,10 +20,8 @@ const makeQuestion = (overrides: Partial<ContentType> = {}): ContentType => ({
 describe("setallquestion reducer", () => {
   describe("when tab = 'question' (default — no tab param)", () => {
     beforeEach(() => {
-      Object.defineProperty(window, "location", {
-        value: { search: "" },
-        writable: true,
-      });
+      // jsdom does not allow redefining window.location; change the URL instead
+      window.history.replaceState({}, "", "/");
     });
 
     test("sets allquestion from a plain array and runs validation", () => {
@@ -52,10 +50,7 @@ describe("setallquestion reducer", () => {
 
   describe("when tab != 'question'", () => {
     beforeEach(() => {
-      Object.defineProperty(window, "location", {
-        value: { search: "?tab=scoring" },
-        writable: true,
-      });
+      window.history.replaceState({}, "", "/?tab=scoring");
     });
 
     test("sets allquestion directly WITHOUT overwriting existing validationIssues", () => {

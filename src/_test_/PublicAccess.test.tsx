@@ -11,6 +11,10 @@ import { useInactivityWarning } from "../hooks/useInactivityWarning";
 import { ErrorToast } from "../component/Modal/AlertModal";
 import SuccessToast from "../component/Modal/AlertModal";
 import queryClient from "../hooks/ReactQueryClient";
+import { reloadPage } from "../utils/browserNavigation";
+
+// jsdom does not allow replacing window.location.reload, so mock the helper
+jest.mock("../utils/browserNavigation", () => ({ reloadPage: jest.fn() }));
 
 /**
  * Test Cases for PublicFormAccess
@@ -173,21 +177,6 @@ jest.mock("../hooks/useInactivityWarning", () => ({
 }));
 
 describe("PublicFormAccess Testing", () => {
-  //Save originallocaltion for revert
-  const originalLocation = window.location;
-
-  beforeAll(() => {
-    delete (window as any).location;
-    window.location = {
-      ...originalLocation,
-      reload: jest.fn(),
-    } as any;
-  });
-
-  afterAll(() => {
-    window.location = originalLocation;
-  });
-
   beforeEach(() => {
     jest.clearAllMocks();
 
@@ -369,7 +358,7 @@ describe("PublicFormAccess Testing", () => {
       );
       fireEvent.click(reloadButton);
 
-      expect(window.location.reload).toHaveBeenCalled();
+      expect(reloadPage).toHaveBeenCalled();
     });
 
     test("Should show ErrorToast and set user switching to false when signOut fails during switch user", async () => {
@@ -737,7 +726,7 @@ describe("PublicFormAccess Testing", () => {
         name: /Log In Again Now/i,
       });
       fireEvent.click(loginAgainBtn);
-      expect(window.location.reload).toHaveBeenCalled();
+      expect(reloadPage).toHaveBeenCalled();
     });
   });
 });

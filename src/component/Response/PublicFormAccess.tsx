@@ -30,6 +30,7 @@ import { formStateReducer } from "./reducers/formStateReducer";
 import { SubmissionSuccessView } from "./components/SubmissionSuccessView";
 import { useSendResponseCopy } from "./hooks/useFormSubmission";
 import queryClient from "../../hooks/ReactQueryClient";
+import { reloadPage } from "../../utils/browserNavigation";
 
 const initialFormState: FormState = {
   accessMode: "login",
@@ -544,7 +545,7 @@ const PublicFormAccess = () => {
                 color="danger"
                 size="sm"
                 className="w-full sm:w-auto font-medium shadow-md shadow-red-500/20"
-                onPress={() => window.location.reload()}
+                onPress={reloadPage}
               >
                 Reload Page
               </Button>
@@ -560,7 +561,7 @@ const PublicFormAccess = () => {
       <>
         <AutoLogoutModal
           isOpen={showExpiredAlert}
-          onConfirm={() => window.location.reload()}
+          onConfirm={reloadPage}
           reason="expired"
           message={`Your session for "${
             formState.formsession?.respondentinfo?.respondentName ||
