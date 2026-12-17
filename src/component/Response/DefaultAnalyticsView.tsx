@@ -35,7 +35,7 @@ const DefaultAnalyticsView: React.FC<DefaultAnalyticsViewProps> = memo(
                   <div
                     className={`tiptab_container w-full ${
                       question.questionType !== QuestionType.Text
-                        ? "pb-4 border-b border-gray-200"
+                        ? "pb-4 border-b border-gray-200 dark:border-gray-700"
                         : ""
                     } dark:bg-white dark:rounded-md dark:p-2`}
                   >

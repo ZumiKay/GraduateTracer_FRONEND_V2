@@ -304,31 +304,31 @@ const NotificationSystem: React.FC<NotificationSystemProps> = ({
     switch (type) {
       case "response":
         return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-green-400 flex items-center justify-center shadow-sm shrink-0">
             <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
         );
       case "reminder":
         return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-amber-400 flex items-center justify-center shadow-sm shrink-0">
             <ClockIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
         );
       case "alert":
         return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-red-400 flex items-center justify-center shadow-sm shrink-0">
             <ExclamationTriangleIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
         );
       case "achievement":
         return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-400 flex items-center justify-center shadow-sm shrink-0">
             <CheckIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
         );
       default:
         return (
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-400 flex items-center justify-center shadow-sm shrink-0">
             <BellIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
           </div>
         );
@@ -399,7 +399,7 @@ const NotificationSystem: React.FC<NotificationSystemProps> = ({
       {/* Notification Dropdown */}
       {isOpen && (
         <div className="fixed inset-x-2 top-14 sm:fixed sm:inset-auto sm:right-4 sm:top-16 lg:absolute lg:right-0 lg:top-12 w-auto sm:w-96 max-w-[calc(100vw-1rem)] sm:max-w-md bg-white/95 dark:bg-gray-800/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-200/60 dark:border-gray-700/60 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-          <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 border-b border-gray-200/50 dark:border-gray-700/50 flex justify-between items-center sticky top-0 z-10">
+          <div className="px-3.5 py-3 sm:px-4 sm:py-3.5 bg-blue-50 dark:bg-blue-900/30 border-b border-gray-200/50 dark:border-gray-700/50 flex justify-between items-center sticky top-0 z-10">
             <h3 className="text-sm sm:text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-1.5 sm:gap-2 truncate">
               <BellIcon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400 shrink-0" />
               <span>Notifications</span>
@@ -456,9 +456,9 @@ const NotificationSystem: React.FC<NotificationSystemProps> = ({
               notifications.map((notification, index) => (
                 <div
                   key={notification._id}
-                  className={`group p-3 sm:p-4 border-b border-gray-100/80 dark:border-gray-700/80 hover:bg-gradient-to-r hover:from-blue-50/50 hover:to-indigo-50/50 dark:hover:from-blue-900/20 dark:hover:to-indigo-900/20 cursor-pointer transition-all duration-300 hover:shadow-sm animate-in fade-in slide-in-from-left ${
+                  className={`group p-3 sm:p-4 border-b border-gray-100/80 dark:border-gray-700/80 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 cursor-pointer transition-all duration-300 hover:shadow-sm animate-in fade-in slide-in-from-left ${
                     !notification.isRead
-                      ? "bg-gradient-to-r from-blue-50/80 to-indigo-50/40 dark:from-blue-900/30 dark:to-indigo-900/20 border-l-4 border-l-blue-500 dark:border-l-blue-400"
+                      ? " bg-blue-50/80 dark:bg-blue-900/30 border-l-4 border-l-blue-500 dark:border-l-blue-400"
                       : "hover:border-l-4 hover:border-l-blue-300 dark:hover:border-l-blue-600"
                   }`}
                   style={{ animationDelay: `${index * 50}ms` }}

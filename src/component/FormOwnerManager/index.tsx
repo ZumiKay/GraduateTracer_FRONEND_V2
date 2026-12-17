@@ -491,7 +491,7 @@ const FormOwnerManager: React.FC<FormOwnerManagerProps> = ({
         classNames={{ base: "m-3 sm:m-auto max-w-xl" }}
       >
         <ModalContent className="dark:bg-gray-900">
-          <ModalHeader className="bg-gradient-to-r from-primary to-secondary">
+          <ModalHeader className=" bg-primary">
             <ModalHeaderContent />
           </ModalHeader>
           <ModalBody className="dark:bg-gray-900">
@@ -513,7 +513,7 @@ const FormOwnerManager: React.FC<FormOwnerManagerProps> = ({
       classNames={{ base: "m-3 sm:m-auto max-w-xl max-h-[90vh]" }}
     >
       <ModalContent className="dark:bg-gray-900">
-        <ModalHeader className="bg-gradient-to-r from-primary to-secondary">
+        <ModalHeader className=" bg-primary">
           <ModalHeaderContent />
         </ModalHeader>
         <ModalBody className="pb-6 dark:bg-gray-900">

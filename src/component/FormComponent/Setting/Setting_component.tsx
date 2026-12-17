@@ -87,7 +87,7 @@ export const CustomizeColorPicker = (props: CustomizeColorPicker) => {
           <span
             className={`text-xs font-bold leading-none ${
               isCustom || !isPresetColor
-                ? "text-gray-900 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
+                ? "text-gray-900 dark:text-gray-100 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]"
                 : "text-gray-500 dark:text-gray-400"
             }`}
           >

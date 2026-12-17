@@ -48,8 +48,8 @@ const PendingCollaboratorCard = memo(
               <div
                 className={`relative w-12 h-12 rounded-full flex items-center justify-center font-bold text-base flex-shrink-0 shadow-lg ${
                   pending.isExpired
-                    ? "bg-gradient-to-br from-red-400 to-red-600 text-white"
-                    : "bg-gradient-to-br from-amber-400 to-amber-600 text-white"
+                    ? " bg-red-400 text-white"
+                    : " bg-amber-400 text-white"
                 }`}
               >
                 <MailIcon className="w-6 h-6" />
@@ -152,11 +152,11 @@ export const PendingCollaboratorSection = memo(
     return (
       <div className="w-full h-fit flex flex-col items-start gap-y-4 animate-in fade-in duration-300">
         <div className="flex items-center gap-2 pl-1">
-          <div className="w-1 h-6 bg-gradient-to-b from-amber-400 to-amber-600 rounded-full" />
+          <div className="w-1 h-6 bg-amber-400 rounded-full" />
           <h4 className="text-lg font-bold text-gray-900 dark:text-gray-100">
             Pending Invitations
           </h4>
-          <div className="px-3 py-1 bg-gradient-to-r from-amber-400/10 to-amber-400/5 dark:from-amber-400/20 dark:to-amber-400/10 text-amber-600 dark:text-amber-400 text-sm font-bold rounded-full border border-amber-400/20 dark:border-amber-400/30 shadow-sm">
+          <div className="px-3 py-1 bg-amber-400/10 dark:bg-amber-400/20 text-amber-600 dark:text-amber-400 text-sm font-bold rounded-full border border-amber-400/20 dark:border-amber-400/30 shadow-sm">
             {data.length}
           </div>
         </div>

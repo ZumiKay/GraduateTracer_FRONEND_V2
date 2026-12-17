@@ -396,7 +396,7 @@ const PublicFormAccess = () => {
       <div className="flex justify-center items-center min-h-screen">
         <div className="text-center">
           <Spinner size="lg" />
-          <p className="mt-4 text-gray-600">{loadingMessages[loadingState.phase]}</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400">{loadingMessages[loadingState.phase]}</p>
         </div>
       </div>
     );
@@ -404,10 +404,10 @@ const PublicFormAccess = () => {
 
   if (formState.accessMode === "error") {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-slate-50 dark:bg-slate-950 p-4 transition-colors duration-200 border border-red-200">
+      <div className="flex justify-center items-center min-h-screen bg-slate-50 dark:bg-slate-950 p-4 transition-colors duration-200 border border-red-200 dark:border-red-800">
         <Card className="w-full max-w-xl shadow-2xl border border-red-200/80 dark:border-red-900/40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md overflow-hidden rounded-2xl">
           {/* Top Accent Line */}
-          <div className="h-1.5 bg-gradient-to-r from-red-500 via-rose-500 to-amber-500 w-full" />
+          <div className="h-1.5 bg-red-500 w-full" />
 
           <CardHeader className="flex flex-col items-center text-center pt-8 pb-4 px-6">
             <div className="relative mb-4">

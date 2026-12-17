@@ -126,7 +126,7 @@ export const InactivityWarning: React.FC<InactivityWarningProps> = ({
             </ModalHeader>
 
             <ModalBody className="py-4">
-              <Card className="bg-gradient-to-r from-warning-50 to-orange-50 border-l-4 border-l-warning-500">
+              <Card className=" bg-warning-50 border-l-4 border-l-warning-500">
                 <CardBody className="py-4">
                   <div className="space-y-4">
                     {/* Warning Message */}

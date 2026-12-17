@@ -65,7 +65,7 @@ const FormCard: React.FC<FormCardProps> = ({ data, type, isManage, onClick, isSe
   const cardClassName = useMemo(() => {
     return `h-fit cursor-pointer transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 ${
       isSelect
-        ? "ring-2 ring-blue-500 shadow-xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700"
+        ? "ring-2 ring-blue-500 shadow-xl bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700"
         : "hover:shadow-lg border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
     } ${isManage ? "hover:scale-[1.02] select-none" : ""} rounded-xl border`;
   }, [isSelect, isManage]);
@@ -134,14 +134,14 @@ const FormCard: React.FC<FormCardProps> = ({ data, type, isManage, onClick, isSe
           </div>
           {data.totalpage && (
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-sm text-gray-600">
+              <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
                 <span className="text-gray-500">📄</span>
                 <span className="font-medium">
                   {data.totalpage} page{data.totalpage > 1 ? "s" : ""}
                 </span>
               </div>
               {data.totalscore && (
-                <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400">
                   <span className="text-gray-500">🏆</span>
                   <span className="font-medium">{data.totalscore} points</span>
                 </div>

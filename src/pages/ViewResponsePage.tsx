@@ -231,7 +231,7 @@ const ViewResponsePage: React.FC = () => {
     <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-8 bg-white dark:bg-gray-900 min-h-screen">
       {/* Sticky Save Button Bar - Visible when scrolling */}
       {hasUnsavedChanges && isQuizForm && (
-        <div className="sticky top-0 z-50 bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 border-b-4 border-orange-400 dark:border-orange-600 shadow-lg mb-6 -mx-3 sm:-mx-4 px-3 sm:px-4 py-3 sm:py-4 animate-in slide-in-from-top duration-300">
+        <div className="sticky top-0 z-50 bg-orange-50 dark:bg-orange-900/20 border-b-4 border-orange-400 dark:border-orange-600 shadow-lg mb-6 -mx-3 sm:-mx-4 px-3 sm:px-4 py-3 sm:py-4 animate-in slide-in-from-top duration-300">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-3 h-3 bg-orange-500 rounded-full animate-pulse shadow-lg"></div>
@@ -397,7 +397,7 @@ const ViewResponsePage: React.FC = () => {
 
         {/* Question Responses */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-gray-50 to-slate-50 dark:from-gray-800 dark:to-slate-800 p-3 sm:p-5 rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-gray-50 dark:bg-gray-800 p-3 sm:p-5 rounded-xl border-2 border-gray-200 dark:border-gray-700 shadow-sm">
             <h5 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2 sm:gap-3">
               <div className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full bg-blue-500 dark:bg-blue-600 flex items-center justify-center shadow-md">
                 <span className="text-white text-lg">📋</span>

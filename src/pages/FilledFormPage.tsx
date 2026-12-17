@@ -152,7 +152,7 @@ const FilledFormPage: React.FC = () => {
   // Show loading state
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 flex items-center justify-center">
+      <div className="min-h-screen bg-blue-50 dark:bg-gray-900 flex items-center justify-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -228,7 +228,7 @@ const FilledFormPage: React.FC = () => {
     });
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
+      <div className="min-h-screen bg-blue-50 dark:bg-gray-900 flex items-center justify-center">
         <Alert
           color="danger"
           title="Failed to Load Response"
@@ -248,7 +248,7 @@ const FilledFormPage: React.FC = () => {
     responseData?.userResponses && responseData.userResponses.length > 1;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-blue-50 dark:bg-gray-900">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8 max-w-7xl">
         {/* Header */}
         <div className="mb-6">
@@ -454,7 +454,7 @@ const FilledFormPage: React.FC = () => {
           transition={{ delay: 0.3 }}
         >
           <Card className="mt-6 sm:mt-8 shadow-2xl border-2 border-gray-100 dark:border-gray-700 dark:bg-gray-800">
-            <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 dark:border-b dark:border-gray-700">
+            <CardHeader className=" bg-blue-50 dark:bg-blue-900/20 dark:border-b dark:border-gray-700">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-500 dark:bg-blue-600 rounded-lg">
                   <FiTrendingUp className="w-6 h-6 text-white" />
@@ -470,7 +470,7 @@ const FilledFormPage: React.FC = () => {
                   initial={{ scale: 0.8, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.1, type: "spring" }}
-                  className="text-center p-5 sm:p-6 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-blue-200 dark:border-blue-800"
+                  className="text-center p-5 sm:p-6 bg-blue-50 dark:bg-blue-900/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-blue-200 dark:border-blue-800"
                 >
                   <div className="flex justify-center mb-3">
                     <div className="p-3 bg-blue-500 dark:bg-blue-600 rounded-full">
@@ -496,7 +496,7 @@ const FilledFormPage: React.FC = () => {
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ delay: 0.2, type: "spring" }}
-                      className="text-center p-5 sm:p-6 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-green-200 dark:border-green-800"
+                      className="text-center p-5 sm:p-6 bg-green-50 dark:bg-green-900/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-green-200 dark:border-green-800"
                     >
                       <div className="flex justify-center mb-3">
                         <div className="p-3 bg-green-500 dark:bg-green-600 rounded-full">
@@ -524,7 +524,7 @@ const FilledFormPage: React.FC = () => {
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ delay: 0.3, type: "spring" }}
-                      className="text-center p-5 sm:p-6 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-purple-200 dark:border-purple-800"
+                      className="text-center p-5 sm:p-6 bg-purple-50 dark:bg-purple-900/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-purple-200 dark:border-purple-800"
                     >
                       <div className="flex justify-center mb-3">
                         <div className="p-3 bg-purple-500 dark:bg-purple-600 rounded-full">
@@ -552,7 +552,7 @@ const FilledFormPage: React.FC = () => {
                       initial={{ scale: 0.8, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ delay: 0.4, type: "spring" }}
-                      className="text-center p-5 sm:p-6 bg-gradient-to-br from-yellow-50 to-amber-100 dark:from-yellow-900/20 dark:to-amber-900/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-yellow-200 dark:border-yellow-800"
+                      className="text-center p-5 sm:p-6 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl shadow-md hover:shadow-lg transition-shadow border-2 border-yellow-200 dark:border-yellow-800"
                     >
                       <div className="flex justify-center mb-3">
                         <motion.div
@@ -830,7 +830,7 @@ const ResponseDisplayCard: React.FC<ResponseDisplayCardProps> = React.memo(
 
     return (
       <Card className="shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-200 dark:border-gray-700 dark:bg-gray-800">
-        <CardHeader className="pb-3 bg-white">
+        <CardHeader className="pb-3 bg-white dark:bg-gray-800">
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start w-full gap-3 sm:gap-0">
             <div className="flex-1">
               <div className="flex items-center gap-2 sm:gap-3 mb-3 flex-wrap">
@@ -893,7 +893,7 @@ const ResponseDisplayCard: React.FC<ResponseDisplayCardProps> = React.memo(
               <p className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2 sm:mb-3 uppercase tracking-wide">
                 Your Answer:
               </p>
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 dark:border-blue-400 shadow-sm">
+              <div className=" bg-blue-50 dark:bg-blue-900/20 p-3 sm:p-4 rounded-xl border-l-4 border-blue-500 dark:border-blue-400 shadow-sm">
                 {renderResponseValue(
                   responseSet.response,
                   responseSet.question,
@@ -922,7 +922,7 @@ const ResponseDisplayCard: React.FC<ResponseDisplayCardProps> = React.memo(
                       </Chip>
                     )}
                   </div>
-                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 p-3 sm:p-4 rounded-xl border-l-4 border-green-500 dark:border-green-400 shadow-sm">
+                  <div className=" bg-green-50 dark:bg-green-900/20 p-3 sm:p-4 rounded-xl border-l-4 border-green-500 dark:border-green-400 shadow-sm">
                     {renderResponseValue(
                       (answerKey as { answer: unknown }).answer,
                       responseSet.question,

@@ -106,7 +106,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
               }}
               size="lg"
               classNames={{
-                trigger: "h-12 bg-gray-50 hover:bg-gray-100",
+                trigger: "h-12 bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100",
               }}
             />
           </div>
@@ -249,7 +249,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   }}
                 />
                 <div className="mt-3 flex justify-between items-center text-sm">
-                  <div className="text-gray-600">
+                  <div className="text-gray-600 dark:text-gray-400">
                     Current range:{" "}
                     <span className="font-semibold text-primary">
                       {filterValue?.scoreRange?.start || 0}% -{" "}
@@ -265,7 +265,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
           {hasActiveFilters && (
             <div className="border-t pt-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-700">
+                <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                   Active Filters Summary
                 </h3>
                 <Button
@@ -280,19 +280,19 @@ export const FilterModal: React.FC<FilterModalProps> = ({
               </div>
               <div className="flex gap-2 flex-wrap">
                 {filterValue?.completionStatus && (
-                  <div className="bg-green-100 border border-green-300 text-green-800 px-3 py-2 rounded-lg text-sm font-medium">
+                  <div className="bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 text-green-800 dark:text-green-200 px-3 py-2 rounded-lg text-sm font-medium">
                     Status: {filterValue.completionStatus}
                   </div>
                 )}
                 {filterValue?.dateRange && (
-                  <div className="bg-purple-100 border border-purple-300 text-purple-800 px-3 py-2 rounded-lg text-sm font-medium">
+                  <div className="bg-purple-100 dark:bg-purple-900/30 border border-purple-300 dark:border-purple-700 text-purple-800 dark:text-purple-200 px-3 py-2 rounded-lg text-sm font-medium">
                     Date Range Applied
                   </div>
                 )}
                 {filterValue?.scoreRange &&
                   (filterValue.scoreRange.start !== 0 ||
                     filterValue.scoreRange.end !== 100) && (
-                    <div className="bg-orange-100 border border-orange-300 text-orange-800 px-3 py-2 rounded-lg text-sm font-medium">
+                    <div className="bg-orange-100 dark:bg-orange-900/30 border border-orange-300 dark:border-orange-700 text-orange-800 dark:text-orange-200 px-3 py-2 rounded-lg text-sm font-medium">
                       Score: {filterValue.scoreRange.start || 0}% -{" "}
                       {filterValue.scoreRange.end || 100}%
                     </div>

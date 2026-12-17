@@ -38,7 +38,7 @@ export const ParagraphAnswer = (
   props: Omit<AnswerComponent_Props<string>, "choicety">
 ) => {
   return (
-    <div className="paragraph_answer w-full h-fit flex flex-col items-center border-2 border-gray-200 rounded-2xl dark:text-white">
+    <div className="paragraph_answer w-full h-fit flex flex-col items-center border-2 border-gray-200 dark:border-gray-700 rounded-2xl dark:text-white">
       <Textarea
         fullWidth
         color="default"

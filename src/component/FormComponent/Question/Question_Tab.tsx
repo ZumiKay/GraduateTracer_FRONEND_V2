@@ -109,7 +109,7 @@ const QuestionTab = () => {
 
         <Button
           startContent={<PlusIcon width={"25px"} height={"25px"} />}
-          className="w-full sm:w-[95%] md:w-[90%] lg:w-[96%] max-w-4xl xl:max-w-5xl 2xl:max-w-6xl h-[40px] bg-success dark:bg-lightsucess font-bold text-white dark:text-black"
+          className="w-full sm:w-[95%] md:w-[90%] lg:w-[96%] max-w-4xl xl:max-w-5xl 2xl:max-w-6xl h-[40px] bg-success font-bold text-white"
           onPress={handleAddQuestion}
           isLoading={questionLoading}
           aria-label="Add new question"

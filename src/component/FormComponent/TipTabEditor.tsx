@@ -247,12 +247,12 @@ function EditorHelpModal({
               {EDITOR_SHORTCUTS.map((s) => (
                 <tr
                   key={s.key}
-                  className="border-b border-gray-100 last:border-0"
+                  className="border-b border-gray-100 dark:border-gray-700 last:border-0"
                 >
-                  <td className="py-1.5 pr-4 font-mono bg-gray-50 px-2 rounded text-xs text-gray-700 whitespace-nowrap">
+                  <td className="py-1.5 pr-4 font-mono bg-gray-50 dark:bg-gray-700/50 px-2 rounded text-xs text-gray-700 dark:text-gray-300 whitespace-nowrap">
                     {s.key}
                   </td>
-                  <td className="py-1.5 pl-3 text-gray-600">{s.desc}</td>
+                  <td className="py-1.5 pl-3 text-gray-600 dark:text-gray-400">{s.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -276,13 +276,13 @@ function EditorHelpModal({
           </div>
           <p className="text-xs text-gray-400 mb-3">
             Wrap inline math with{" "}
-            <code className="bg-gray-100 px-1 rounded">$…$</code> and display
+            <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">$…$</code> and display
             (block) math with{" "}
-            <code className="bg-gray-100 px-1 rounded">$$…$$</code>.
+            <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">$$…$$</code>.
           </p>
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="text-left text-xs text-gray-400 border-b border-gray-200">
+              <tr className="text-left text-xs text-gray-400 border-b border-gray-200 dark:border-gray-700">
                 <th className="pb-1 font-medium">Syntax</th>
                 <th className="pb-1 font-medium pl-3">Description</th>
               </tr>
@@ -291,12 +291,12 @@ function EditorHelpModal({
               {MATH_EXAMPLES.map((ex) => (
                 <tr
                   key={ex.syntax}
-                  className="border-b border-gray-100 last:border-0"
+                  className="border-b border-gray-100 dark:border-gray-700 last:border-0"
                 >
-                  <td className="py-1.5 pr-4 font-mono text-xs bg-gray-50 px-2 rounded text-purple-700 whitespace-nowrap">
+                  <td className="py-1.5 pr-4 font-mono text-xs bg-gray-50 dark:bg-gray-700/50 px-2 rounded text-purple-700 dark:text-purple-300 whitespace-nowrap">
                     {ex.syntax}
                   </td>
-                  <td className="py-1.5 pl-3 text-gray-600">{ex.desc}</td>
+                  <td className="py-1.5 pl-3 text-gray-600 dark:text-gray-400">{ex.desc}</td>
                 </tr>
               ))}
             </tbody>
@@ -400,7 +400,7 @@ const Tiptap = ({ value, onChange, readonly }: TipTapProps) => {
     editorProps: {
       attributes: {
         class: `w-full min-h-[40px] text-left h-fit outline-none ${
-          readonly ? "" : "readwrite border-b-2 border-gray-300 bg-gray-50"
+          readonly ? "" : "readwrite border-b-2 border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50"
         }`,
       },
       editable: () => !readonly,

@@ -84,7 +84,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
               className="shadow-xl border border-gray-100 dark:border-gray-700"
               aria-label="GraphView Card"
             >
-              <CardHeader className="bg-gradient-to-r from-gray-50 to-white dark:from-gray-800 dark:to-gray-900 pb-6">
+              <CardHeader className=" bg-gray-50 dark:bg-gray-800 pb-6">
                 <div className="w-full space-y-4">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div className="flex-1 min-w-0">
@@ -112,7 +112,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                       <div
                         className={`tiptab_container w-full ${
                           question.questionType !== QuestionType.Text
-                            ? "pb-4 border-b border-gray-200"
+                            ? "pb-4 border-b border-gray-200 dark:border-gray-700"
                             : ""
                         } dark:bg-white dark:rounded-md dark:p-2`}
                       >
@@ -278,7 +278,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                           {analytics.distribution.map((item, idx) => (
                             <div
                               key={idx}
-                              className="flex justify-between items-center p-3 bg-gradient-to-r from-gray-50 to-white dark:from-gray-700 dark:to-gray-800 rounded-lg hover:shadow-md transition-shadow duration-200 border border-gray-100 dark:border-gray-600"
+                              className="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg hover:shadow-md transition-shadow duration-200 border border-gray-100 dark:border-gray-600"
                             >
                               <div className="flex items-center gap-2">
                                 <div
@@ -338,7 +338,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                     {hasStatistics && analytics.statistics && (
                       <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
                         {analytics.statistics.min !== undefined && (
-                          <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-lg shadow-sm border border-blue-200 dark:border-blue-700">
+                          <div className="p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg shadow-sm border border-blue-200 dark:border-blue-700">
                             <p className="text-xs font-semibold text-blue-700 dark:text-blue-300 uppercase tracking-wide mb-1">
                               Minimum
                             </p>
@@ -352,7 +352,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                           </div>
                         )}
                         {analytics.statistics.max !== undefined && (
-                          <div className="p-4 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-lg shadow-sm border border-green-200 dark:border-green-700">
+                          <div className="p-4 bg-green-50 dark:bg-green-900/30 rounded-lg shadow-sm border border-green-200 dark:border-green-700">
                             <p className="text-xs font-semibold text-green-700 dark:text-green-300 uppercase tracking-wide mb-1">
                               Maximum
                             </p>
@@ -366,7 +366,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                           </div>
                         )}
                         {analytics.statistics.mean !== undefined && (
-                          <div className="p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/30 dark:to-yellow-800/30 rounded-lg shadow-sm border border-yellow-200 dark:border-yellow-700">
+                          <div className="p-4 bg-yellow-50 dark:bg-yellow-900/30 rounded-lg shadow-sm border border-yellow-200 dark:border-yellow-700">
                             <p className="text-xs font-semibold text-yellow-700 dark:text-yellow-300 uppercase tracking-wide mb-1">
                               Mean
                             </p>
@@ -382,7 +382,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                           </div>
                         )}
                         {analytics.statistics.median !== undefined && (
-                          <div className="p-4 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 rounded-lg shadow-sm border border-purple-200 dark:border-purple-700">
+                          <div className="p-4 bg-purple-50 dark:bg-purple-900/30 rounded-lg shadow-sm border border-purple-200 dark:border-purple-700">
                             <p className="text-xs font-semibold text-purple-700 dark:text-purple-300 uppercase tracking-wide mb-1">
                               Median
                             </p>
@@ -507,7 +507,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                       Text Metrics
                     </h4>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-lg shadow-sm border border-blue-200 dark:border-blue-700">
+                      <div className="p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg shadow-sm border border-blue-200 dark:border-blue-700">
                         <p className="text-xs text-gray-600 dark:text-blue-300">
                           Avg Length
                         </p>
@@ -599,7 +599,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                         ([key, value]) => (
                           <div
                             key={key}
-                            className="p-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-700 rounded-lg shadow-sm border border-gray-200 dark:border-gray-600"
+                            className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-600"
                           >
                             <p className="text-xs text-gray-600 dark:text-gray-400 capitalize">
                               {key}

@@ -214,7 +214,7 @@ const UserResponseDashboard: React.FC = () => {
       <div className="flex justify-between items-center">
         <div>
           <h2 className="text-2xl font-bold">My Form Responses</h2>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             View all the forms you've filled out and your scores
           </p>
         </div>
@@ -224,11 +224,11 @@ const UserResponseDashboard: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
           <CardBody className="flex flex-row items-center gap-3">
-            <div className="p-2 bg-blue-100 rounded-lg">
+            <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
               <FiFileText className="text-blue-600" size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Total Forms</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Forms</p>
               <p className="text-2xl font-bold">{stats.totalForms}</p>
             </div>
           </CardBody>
@@ -236,11 +236,11 @@ const UserResponseDashboard: React.FC = () => {
 
         <Card>
           <CardBody className="flex flex-row items-center gap-3">
-            <div className="p-2 bg-green-100 rounded-lg">
+            <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
               <FiTarget className="text-green-600" size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Average Score</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Average Score</p>
               <p className="text-2xl font-bold">
                 {stats.averageScore.toFixed(1)}
               </p>
@@ -250,11 +250,11 @@ const UserResponseDashboard: React.FC = () => {
 
         <Card>
           <CardBody className="flex flex-row items-center gap-3">
-            <div className="p-2 bg-purple-100 rounded-lg">
+            <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
               <FiCheck className="text-purple-600" size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Completed</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Completed</p>
               <p className="text-2xl font-bold">{stats.completedForms}</p>
             </div>
           </CardBody>
@@ -262,11 +262,11 @@ const UserResponseDashboard: React.FC = () => {
 
         <Card>
           <CardBody className="flex flex-row items-center gap-3">
-            <div className="p-2 bg-orange-100 rounded-lg">
+            <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
               <FiTrendingUp className="text-orange-600" size={20} />
             </div>
             <div>
-              <p className="text-sm text-gray-600">Quizzes</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Quizzes</p>
               <p className="text-2xl font-bold">{stats.quizzes}</p>
             </div>
           </CardBody>

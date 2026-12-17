@@ -45,7 +45,7 @@ const QuestionItem = memo(
         id={`${question.page}-${question._id ?? question.qIdx}`}
         className={`space-y-3 sm:space-y-4 ${
           isConditional
-            ? "bg-blue-50 p-3 sm:p-4 rounded-lg border-l-4 border-blue-400"
+            ? "bg-blue-50 dark:bg-blue-900/20 p-3 sm:p-4 rounded-lg border-l-4 border-blue-400"
             : ""
         }`}
       >

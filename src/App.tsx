@@ -176,12 +176,12 @@ const App = memo(() => {
         />
       )}
 
-      <main className="w-full min-h-screen min-h-[100dvh] h-full bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex flex-col items-stretch">
+      <main className="w-full min-h-screen min-h-[100dvh] h-full bg-gray-50 dark:bg-gray-900 flex flex-col items-stretch">
         {shouldShowNavigation && (
           <ErrorBoundary>
             <Suspense
               fallback={
-                <div className="h-[70px] w-full bg-gray-100 animate-pulse" />
+                <div className="h-[70px] w-full bg-gray-100 dark:bg-gray-700 animate-pulse" />
               }
             >
               <NavigationBar />

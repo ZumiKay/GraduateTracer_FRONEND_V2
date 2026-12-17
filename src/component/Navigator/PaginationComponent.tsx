@@ -22,10 +22,10 @@ const BUTTON_STYLES = {
   active:
     "bg-primary text-white border-primary shadow-md hover:shadow-lg hover:bg-primary-600",
   inactive:
-    "bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-gray-300",
+    "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700 hover:bg-gray-50 hover:border-gray-300",
   disabled: "opacity-50 cursor-not-allowed hover:shadow-none hover:bg-white",
   arrow:
-    "bg-white text-gray-600 border-gray-200 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-800",
+    "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700 hover:bg-gray-100 hover:border-gray-400 hover:text-gray-800",
   dots: "text-gray-400 font-medium",
 } as const;
 
@@ -195,7 +195,7 @@ const Pagination = ({
   return (
     <div className={`flex items-center justify-center w-full ${sz.outer}`}>
       <nav
-        className={`inline-flex items-center ${sz.gap} rounded-lg border border-gray-200 bg-white ${sz.padding} shadow-sm hover:shadow-md transition-shadow`}
+        className={`inline-flex items-center ${sz.gap} rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 ${sz.padding} shadow-sm hover:shadow-md transition-shadow`}
         role="navigation"
         aria-label="Pagination navigation"
       >
@@ -208,7 +208,7 @@ const Pagination = ({
         />
 
         {/* Divider */}
-        <div className={`${sz.divider} w-px bg-gray-200 mx-1`} aria-hidden="true" />
+        <div className={`${sz.divider} w-px bg-gray-200 dark:bg-gray-600 mx-1`} aria-hidden="true" />
 
         <div className={`flex items-center ${sz.gap}`}>
           {pageNumbers.map((pageNum, idx) =>
@@ -234,7 +234,7 @@ const Pagination = ({
         </div>
 
         {/* Divider */}
-        <div className={`${sz.divider} w-px bg-gray-200 mx-1`} aria-hidden="true" />
+        <div className={`${sz.divider} w-px bg-gray-200 dark:bg-gray-600 mx-1`} aria-hidden="true" />
 
         <PageItem
           content="→"
@@ -244,7 +244,7 @@ const Pagination = ({
           onPress={() => handlePageChange(page + 1)}
         />
 
-        <div className="hidden sm:flex items-center gap-1 ml-2 pl-2 border-l border-gray-200">
+        <div className="hidden sm:flex items-center gap-1 ml-2 pl-2 border-l border-gray-200 dark:border-gray-700">
           <label
             htmlFor="page-input"
             className="text-xs font-medium text-gray-500"
@@ -277,7 +277,7 @@ const Pagination = ({
               }
             }}
             disabled={isDisable}
-            className={`${sz.input} px-2 text-center border border-gray-300 rounded bg-white text-gray-700 hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all`}
+            className={`${sz.input} px-2 text-center border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:border-gray-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all`}
             aria-label="Go to page"
           />
           <span className="text-xs font-medium text-gray-500">

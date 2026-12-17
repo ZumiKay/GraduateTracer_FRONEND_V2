@@ -119,10 +119,10 @@ const ValidationStatusDisplay = memo(
               aria-controls="scoring-analysis-content"
               className="group w-full px-4 py-3 sm:px-5 sm:py-3.5
               flex items-center justify-between gap-3
-              bg-gradient-to-r from-indigo-50/90 via-purple-50/60 to-indigo-50/90
-              dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-indigo-950/40
-              hover:from-indigo-100 hover:to-purple-100
-              dark:hover:from-indigo-900/40 dark:hover:to-purple-900/40
+ bg-indigo-50/90
+              dark:bg-indigo-950/40
+              hover:bg-indigo-100
+              dark:hover:bg-indigo-900/40
               border-b border-gray-100 dark:border-gray-700/80
               transition-all duration-200 focus-visible:outline-none
               focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-inset"

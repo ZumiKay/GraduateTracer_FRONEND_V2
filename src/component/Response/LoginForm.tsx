@@ -28,7 +28,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
     <div className="space-y-6">
       <Form onSubmit={onSubmit as never} className="space-y-5 w-full">
         {error ? (
-          <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-sm">
+          <div className="rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 px-4 py-3 text-sm text-red-700 dark:text-red-300 shadow-sm">
             <p className="font-semibold">Login failed</p>
             <p className="mt-1 leading-relaxed">
               {error.response?.data?.message ?? "Error Occured"}
@@ -40,6 +40,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
           <Input
             name="email"
             type="email"
+            autoComplete="email"
             label="Email"
             placeholder="Email"
             fullWidth
@@ -56,6 +57,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
         <div className="space-y-1 w-full">
           <PasswordInput
             name="password"
+            autoComplete="current-password"
             fullWidth
             label="Password"
             placeholder="Enter your password"
@@ -81,10 +83,10 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             radius="md"
             classNames={{
               base: "data-[selected=true]:bg-blue-500",
-              wrapper: "border-gray-300",
+              wrapper: "border-gray-300 dark:border-gray-600",
             }}
           >
-            <span className="text-sm text-gray-600">Remember me</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">Remember me</span>
           </Checkbox>
         </div>
 
@@ -94,7 +96,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             color="primary"
             size="lg"
             radius="lg"
-            className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
             isLoading={isLoading}
             startContent={<FiLock className="w-4 h-4" />}
           >
@@ -108,7 +110,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
               color="secondary"
               size="lg"
               radius="lg"
-              className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
+              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
             >
               {`Continue as ${user?.user?.email}`}
             </Button>

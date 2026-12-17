@@ -188,7 +188,7 @@
 
 /* Conditional Question Indicator */
 .conditional-indicator {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+  background: rgba(59, 130, 246, 0.1);
   border-left: 4px solid #3b82f6;
   border-radius: 0.75rem;
   padding: 1rem 1.25rem;
@@ -422,7 +422,7 @@
 .success-score-card {
   margin-top: 1.25rem;
   padding: 1.75rem 1.5rem;
-  background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+  background: #f0fdf4;
   border: 2px solid #bbf7d0;
   border-radius: 1rem;
   display: flex;

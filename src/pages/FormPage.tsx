@@ -480,7 +480,7 @@ function FormPage() {
       <title>{`${formstate.title} | ${tab.toUpperCase()}`}</title>
 
       {/* Top action header bar */}
-      <div className="w-full flex items-center justify-between px-2.5 sm:px-6 py-1 sm:py-2 border-b border-gray-100 dark:border-gray-800/60 bg-white/50 dark:bg-black/50 backdrop-blur-xs">
+      <div className="w-full flex items-center justify-between px-2.5 sm:px-6 py-1 sm:py-2 border-b border-gray-100 dark:border-gray-800/60 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xs">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <span className="text-[11px] sm:text-sm font-semibold text-gray-500 dark:text-gray-400 capitalize">
             {tab} Mode
@@ -522,7 +522,7 @@ function FormPage() {
         onTouchCancel={handleTouchCancel}
       >
         <Tabs
-          className="w-full h-fit bg-white dark:bg-black"
+          className="w-full h-fit bg-white dark:bg-gray-900"
           variant="underlined"
           selectedKey={selectedKey}
 

@@ -47,7 +47,7 @@ export const AddCollaboratorForm: React.FC<AddCollaboratorFormProps> = ({
   isLoading,
   isCreator,
 }) => (
-  <div className="Add_container space-y-4 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+  <div className="Add_container space-y-4 bg-gray-50 dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">
         <div className="p-2 bg-primary/10 dark:bg-primary/20 rounded-lg">

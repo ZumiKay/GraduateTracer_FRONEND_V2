@@ -127,7 +127,7 @@ const ReplaceSessionPage = () => {
   }, [code, formId, navigate, notFoundURL]);
 
   const SuccessScreen = memo(() => (
-    <div className="min-h-screen w-full bg-gradient-to-br from-green-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 flex items-center justify-center p-4">
+    <div className="min-h-screen w-full bg-green-50 dark:bg-gray-900 flex items-center justify-center p-4">
       <Card className="shadow-2xl border-0 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-8">
         <div className="flex flex-col items-center gap-4 text-center">
           <div className="p-4 bg-success/10 rounded-full">
@@ -147,8 +147,8 @@ const ReplaceSessionPage = () => {
 
   const AnimatedBackground = memo(() => (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-indigo-400/20 to-pink-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-indigo-400/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
     </div>
   ));
 
@@ -162,7 +162,7 @@ const ReplaceSessionPage = () => {
   // Block render until code is verified
   if (isVerify || !isVerified) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800">
+      <div className="min-h-screen w-full flex items-center justify-center bg-slate-50 dark:bg-gray-900">
         <div className="flex flex-col items-center gap-4">
           <Spinner size="lg" color="primary" />
           <p className="text-sm text-gray-500 dark:text-gray-400">
@@ -174,7 +174,7 @@ const ReplaceSessionPage = () => {
   }
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-slate-50 dark:bg-gray-900 flex items-center justify-center p-4 relative overflow-hidden">
       <AnimatedBackground />
 
       <div
@@ -189,12 +189,12 @@ const ReplaceSessionPage = () => {
           radius="lg"
         >
           {/* Top accent border */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-warning to-danger"></div>
+          <div className="absolute top-0 left-0 right-0 h-1 bg-warning"></div>
 
           <CardHeader className="flex flex-col gap-4 text-center pb-6 pt-8 px-8">
             <div className="flex justify-center">
               <div className="relative">
-                <div className="p-5 bg-gradient-to-br from-warning/10 to-danger/10 rounded-full border-2 border-warning/20">
+                <div className="p-5 bg-warning/10 rounded-full border-2 border-warning/20">
                   <FiAlertTriangle
                     size={52}
                     className="text-warning drop-shadow-sm animate-pulse"
@@ -228,7 +228,7 @@ const ReplaceSessionPage = () => {
           <CardBody className="px-8 pb-8">
             <div className="flex flex-col gap-4">
               <Button
-                className="font-semibold text-white bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+                className="font-semibold text-white bg-primary hover:bg-primary/90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
                 type="button"
                 size="lg"
                 startContent={
@@ -271,8 +271,8 @@ const ReplaceSessionPage = () => {
               </Button>
             </div>
 
-            <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-lg border border-blue-200/50 dark:border-blue-700/50 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/5 to-indigo-400/5 animate-pulse"></div>
+            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200/50 dark:border-blue-700/50 relative overflow-hidden">
+              <div className="absolute inset-0 bg-blue-400/5 animate-pulse"></div>
               <div className="relative flex gap-3">
                 <FiShield
                   size={16}

@@ -446,6 +446,8 @@ const ChangeEmailAddress = () => {
               email: newEmail,
               edittype: "email",
               type: "edit",
+              // The server checks the code again before changing the email
+              code: code,
             },
             cookie: true,
           });

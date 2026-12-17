@@ -20,13 +20,13 @@ const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
-      className={`mt-auto w-full bg-gradient-to-r from-gray-50 via-gray-100 to-gray-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border-t border-gray-200 dark:border-gray-700 shadow-lg ${className}`}
+      className={`mt-auto w-full bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 shadow-lg ${className}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
           {/* Company Info */}
           <div className="space-y-3 sm:col-span-2 md:col-span-1">
-            <h3 className="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+            <h3 className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400">
               {companyName}
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -94,7 +94,7 @@ const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <Divider className="my-5 sm:my-7 bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent" />
+        <Divider className="my-5 sm:my-7 bg-gray-300 dark:bg-gray-600" />
 
         {/* Bottom Section */}
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-between sm:gap-0">

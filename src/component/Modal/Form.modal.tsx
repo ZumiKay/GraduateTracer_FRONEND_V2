@@ -287,7 +287,7 @@ export default function CreateForm({
           }
         `}
       </style>
-      <div className="p-4 sm:p-6 bg-gradient-to-br from-slate-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 rounded-xl animate-fadeIn">
+      <div className="p-4 sm:p-6 bg-slate-50 dark:bg-gray-800 rounded-xl animate-fadeIn">
         {/* Form Description */}
         <div className="text-center mb-6">
           <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
@@ -307,7 +307,7 @@ export default function CreateForm({
             <div className="flex items-center justify-center py-12">
               <div className="flex flex-col items-center gap-4">
                 <div className="relative">
-                  <div className="w-12 h-12 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin"></div>
+                  <div className="w-12 h-12 border-4 border-purple-200 dark:border-purple-800 border-t-purple-600 rounded-full animate-spin"></div>
                   <div
                     className="absolute inset-0 w-12 h-12 border-4 border-transparent border-r-blue-600 rounded-full animate-spin"
                     style={{
@@ -316,7 +316,7 @@ export default function CreateForm({
                     }}
                   ></div>
                 </div>
-                <p className="text-gray-600 text-sm animate-pulse-subtle">
+                <p className="text-gray-600 dark:text-gray-400 text-sm animate-pulse-subtle">
                   Loading form data...
                 </p>
               </div>
@@ -417,7 +417,7 @@ export default function CreateForm({
                       name="returnscore"
                       value={selectedReturnScore}
                       onChange={(e) => setSelectedReturnScore(e.target.value)}
-                      className="w-full px-4 py-3 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 border-2 border-blue-200 dark:border-blue-700 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-lg text-gray-700 dark:text-gray-200 font-medium appearance-none cursor-pointer text-base"
+                      className="w-full px-4 py-3 bg-blue-50 dark:bg-blue-900/30 border-2 border-blue-200 dark:border-blue-700 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-300 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-lg text-gray-700 dark:text-gray-200 font-medium appearance-none cursor-pointer text-base"
                     >
                       {ReturnScoreOptions.map((option) => (
                         <option key={option.value} value={option.value}>
@@ -554,7 +554,7 @@ export default function CreateForm({
                   isLoading={createFormMutation.isPending || isFetchingForm}
                   type="submit"
                   size="lg"
-                  className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 min-w-[200px]"
+                  className=" bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 min-w-[200px]"
                 >
                   {createFormMutation.isPending || isFetchingForm ? (
                     <div className="flex items-center gap-2">

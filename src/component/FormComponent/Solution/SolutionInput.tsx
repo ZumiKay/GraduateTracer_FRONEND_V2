@@ -289,7 +289,7 @@ const RangeNumberInput = memo(
       <div className="space-y-3">
         <p className="text-sm font-medium">Set correct number range:</p>
         {rangenumber && (
-          <div className="text-xs text-gray-500 bg-gray-50 p-2 rounded">
+          <div className="text-xs text-gray-500 bg-gray-50 dark:bg-gray-700/50 p-2 rounded">
             Question allows range: {rangenumber.start} to {rangenumber.end}
           </div>
         )}
@@ -653,8 +653,8 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
     switch (content.type) {
       case QuestionType.Text:
         return (
-          <div className="p-4 bg-gray-50 rounded-lg">
-            <p className="text-sm text-gray-600">
+          <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Display text questions don&apos;t require answer keys.
             </p>
           </div>
@@ -810,8 +810,8 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
 
       {/* Conditional question notice */}
       {isConditionalQuestion && (
-        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-          <p className="text-sm text-blue-800 font-medium">
+        <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+          <p className="text-sm text-blue-800 dark:text-blue-200 font-medium">
             Conditional Question
           </p>
           <p className="text-xs text-blue-600 mt-1">
@@ -823,8 +823,8 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
       )}
 
       {content.type === QuestionType.Text ? (
-        <div className="p-4 bg-gray-50 rounded-lg">
-          <p className="text-sm text-gray-600">
+        <div className="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             This is a display text question. No scoring or answer key required.
           </p>
         </div>

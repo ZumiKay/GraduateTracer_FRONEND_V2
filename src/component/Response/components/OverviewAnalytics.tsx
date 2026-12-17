@@ -72,8 +72,8 @@ const ChartTooltip = ({
 }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-3 shadow-lg text-sm">
-      {label && <p className="font-medium text-gray-900 mb-1">{label}</p>}
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-lg text-sm">
+      {label && <p className="font-medium text-gray-900 dark:text-gray-100 mb-1">{label}</p>}
       {payload.map((entry, i) => (
         <p key={i} style={{ color: entry.color }}>
           {entry.name}:{" "}
@@ -173,11 +173,11 @@ const OverviewAnayticsTabs = memo(
           <Card aria-label="Response Card">
             <CardBody className="p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 rounded-lg">
+                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                   <FiUsers className="text-blue-600 text-xl" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Total Responses</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Total Responses</p>
                   <p className="text-2xl font-bold">
                     {allTimeData?.totalResponses ??
                       perfData?.totalResponses ??
@@ -193,11 +193,11 @@ const OverviewAnayticsTabs = memo(
               <Card aria-label="AverageScore Card">
                 <CardBody className="p-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-yellow-100 rounded-lg">
+                    <div className="p-2 bg-yellow-100 dark:bg-yellow-900/30 rounded-lg">
                       <FiTrendingUp className="text-yellow-600 text-xl" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Average Score</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Average Score</p>
                       <p className="text-2xl font-bold">
                         {(
                           allTimeData?.averageScore ??
@@ -215,11 +215,11 @@ const OverviewAnayticsTabs = memo(
           <Card aria-label="CompletionTime Card">
             <CardBody className="p-4">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-purple-100 rounded-lg">
+                <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
                   <FiClock className="text-purple-600 text-xl" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-600">Avg. Completion Time</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">Avg. Completion Time</p>
                   <p className="text-2xl font-bold">
                     {allTimeData?.averageCompletionTime ??
                       perfData?.averageCompletionTime ??
@@ -323,20 +323,20 @@ const OverviewAnayticsTabs = memo(
                                   ? {
                                       label: "Hard",
                                       badge:
-                                        "text-red-700 bg-red-50 border border-red-200",
+                                        "text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800",
                                       bar: "bg-red-400",
                                     }
                                   : fullPct < 70
                                     ? {
                                         label: "Medium",
                                         badge:
-                                          "text-yellow-700 bg-yellow-50 border border-yellow-200",
+                                          "text-yellow-700 dark:text-yellow-300 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800",
                                         bar: "bg-yellow-400",
                                       }
                                     : {
                                         label: "Easy",
                                         badge:
-                                          "text-green-700 bg-green-50 border border-green-200",
+                                          "text-green-700 dark:text-green-300 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800",
                                         bar: "bg-green-400",
                                       };
 
@@ -351,12 +351,12 @@ const OverviewAnayticsTabs = memo(
                                       <span className="text-xs font-medium text-gray-400 w-5 shrink-0">
                                         {idx + 1}
                                       </span>
-                                      <span className="text-sm font-medium text-gray-800 line-clamp-2">
+                                      <span className="text-sm font-medium text-gray-800 dark:text-gray-100 line-clamp-2">
                                         Question {q.questionId}
                                         {q.title ? `: ${q.title}` : ""}
                                       </span>
                                       {q.isConditional && (
-                                        <span className="shrink-0 text-xs font-medium px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 border border-indigo-200">
+                                        <span className="shrink-0 text-xs font-medium px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 border border-indigo-200 dark:border-indigo-800">
                                           Conditional
                                         </span>
                                       )}
@@ -374,11 +374,11 @@ const OverviewAnayticsTabs = memo(
                                       <span className="text-xs text-gray-500">
                                         Avg. score
                                       </span>
-                                      <span className="text-xs font-semibold text-gray-700 ml-auto">
+                                      <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 ml-auto">
                                         {avgPct}%
                                       </span>
                                     </div>
-                                    <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                                    <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                                       <div
                                         className={`h-full rounded-full ${difficulty.bar}`}
                                         style={{ width: `${avgPct}%` }}
@@ -389,21 +389,21 @@ const OverviewAnayticsTabs = memo(
                                   {/* Row 3: stat pills */}
                                   <div className="pl-7 flex items-center gap-3 text-xs text-gray-500">
                                     <span>
-                                      <span className="font-medium text-gray-700">
+                                      <span className="font-medium text-gray-700 dark:text-gray-300">
                                         {fullPct}%
                                       </span>{" "}
                                       full marks
                                     </span>
                                     <span className="text-gray-300">·</span>
                                     <span>
-                                      <span className="font-medium text-gray-700">
+                                      <span className="font-medium text-gray-700 dark:text-gray-300">
                                         {q.responseCount ?? "—"}
                                       </span>{" "}
                                       responses
                                     </span>
                                     <span className="text-gray-300">·</span>
                                     <span>
-                                      <span className="font-medium text-gray-700">
+                                      <span className="font-medium text-gray-700 dark:text-gray-300">
                                         {q.averageScore.toFixed(1)}
                                       </span>
                                       /<span>{q.maxScore}</span> pts
@@ -449,9 +449,9 @@ const OverviewAnayticsTabs = memo(
                                 "bg-amber-600 text-white", // 3rd — bronze
                               ];
                               const rowHighlight = [
-                                "bg-yellow-50",
-                                "bg-gray-50",
-                                "bg-amber-50",
+                                "bg-yellow-50 dark:bg-yellow-900/20",
+                                "bg-gray-50 dark:bg-gray-700/50",
+                                "bg-amber-50 dark:bg-amber-900/20",
                               ];
                               const maxScore =
                                 allTimeData.performanceMetrics.topPerformers[0]
@@ -467,7 +467,7 @@ const OverviewAnayticsTabs = memo(
                                     className={`w-7 h-7 flex items-center justify-center rounded-full text-xs font-bold shrink-0 ${
                                       isTop3
                                         ? medalColors[idx]
-                                        : "bg-gray-100 text-gray-500"
+                                        : "bg-gray-100 dark:bg-gray-700 text-gray-500"
                                     }`}
                                   >
                                     {idx + 1}
@@ -481,7 +481,7 @@ const OverviewAnayticsTabs = memo(
                                   </span>
 
                                   {/* Score bar */}
-                                  <div className="hidden sm:flex flex-1 max-w-[120px] h-2 bg-gray-100 rounded-full overflow-hidden">
+                                  <div className="hidden sm:flex flex-1 max-w-[120px] h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
                                     <div
                                       className={`h-full rounded-full ${isTop3 ? "bg-indigo-400" : "bg-gray-300"}`}
                                       style={{
@@ -498,8 +498,8 @@ const OverviewAnayticsTabs = memo(
                                         : idx === 1
                                           ? "text-gray-500"
                                           : idx === 2
-                                            ? "text-amber-700"
-                                            : "text-gray-600"
+                                            ? "text-amber-700 dark:text-amber-300"
+                                            : "text-gray-600 dark:text-gray-400"
                                     }`}
                                   >
                                     {performer.score.toFixed(2)}

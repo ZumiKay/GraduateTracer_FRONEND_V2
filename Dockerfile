@@ -5,8 +5,9 @@ FROM node:24-alpine AS builder
 
 WORKDIR /app
 
-# Copy dependency definition files
-COPY package*.json ./
+# Copy dependency definition files. .npmrc sets legacy-peer-deps, which the
+# lockfile was made with; without it npm ci reports the lockfile out of sync.
+COPY package*.json .npmrc ./
 
 # Install all dependencies (including devDependencies needed for build)
 RUN npm ci
@@ -51,7 +52,7 @@ EXPOSE 80
 
 # Health check against /health endpoint defined in nginx.conf
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost/health || exit 1
+    CMD wget --no-verbose --tries=1 --spider http://127.0.0.1/health || exit 1
 
 # Run nginx in foreground
 CMD ["nginx", "-g", "daemon off;"]

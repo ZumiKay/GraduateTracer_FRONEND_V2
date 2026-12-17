@@ -3,15 +3,15 @@ import { Link } from "react-router";
 
 const NotFound: React.FC = () => {
   return (
-    <div className="inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-slate-900 dark:to-gray-800 p-4 relative overflow-hidden">
+    <div className="inset-0 flex flex-col items-center justify-center bg-slate-50 dark:bg-gray-900 p-4 relative overflow-hidden">
       {/* Decorative blobs */}
-      <div className="absolute -top-40 -right-40 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-gradient-to-tr from-indigo-400/20 to-pink-600/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative z-10 text-center flex flex-col items-center gap-6">
         {/* Big 404 */}
         <div className="relative select-none">
-          <span className="text-[10rem] sm:text-[14rem] font-black leading-none bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent drop-shadow-sm">
+          <span className="text-[10rem] sm:text-[14rem] font-black leading-none text-indigo-500 drop-shadow-sm">
             404
           </span>
           <span className="absolute inset-0 flex items-center justify-center text-[10rem] sm:text-[14rem] font-black leading-none text-indigo-500/10 blur-2xl select-none pointer-events-none">
@@ -20,7 +20,7 @@ const NotFound: React.FC = () => {
         </div>
 
         {/* Divider */}
-        <div className="w-16 h-1 rounded-full bg-gradient-to-r from-indigo-500 to-pink-500" />
+        <div className="w-16 h-1 rounded-full bg-indigo-500" />
 
         {/* Text */}
         <div className="flex flex-col gap-2 max-w-sm">
@@ -35,7 +35,7 @@ const NotFound: React.FC = () => {
         {/* CTA */}
         <Link
           to="/"
-          className="mt-2 inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 active:scale-95 transition-all duration-200"
+          className="mt-2 inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-white bg-indigo-500 shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 active:scale-95 transition-all duration-200"
         >
           <svg
             className="w-4 h-4"

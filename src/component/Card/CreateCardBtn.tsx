@@ -14,7 +14,7 @@ const CreateCardBtn: React.FC<CreateCardBtnProps> = ({ onClick }) => {
       onPress={onClick}
     >
       <CardBody className="flex flex-col items-center justify-center p-8 min-h-[200px]">
-        <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mb-4 hover:from-blue-600 hover:to-blue-700 transition-all duration-200">
+        <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 hover:bg-blue-600 transition-all duration-200">
           <PlusIcon width="24" height="24" className="text-white" />
         </div>
         <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-2">

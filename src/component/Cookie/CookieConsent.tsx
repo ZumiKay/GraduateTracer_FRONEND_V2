@@ -183,7 +183,7 @@ const CookieConsent: React.FC<CookieConsentProps> = ({
       {/* Cookie Consent Banner */}
       {showBanner && !hasConsent && (
         <div
-          className={`fixed ${getPositionClasses()} z-[9999] p-4 bg-white/95 dark:bg-black/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 shadow-lg ${className}`}
+          className={`fixed ${getPositionClasses()} z-[9999] p-4 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 shadow-lg ${className}`}
         >
           <Card className="w-full">
             <CardBody className="py-4">

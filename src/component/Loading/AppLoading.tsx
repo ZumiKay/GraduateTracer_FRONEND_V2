@@ -6,7 +6,7 @@ import { memo } from "react";
  */
 export const AppLoading = memo(() => {
   return (
-    <div className="fixed inset-0 bg-gradient-to-br from-white via-gray-50 to-gray-100 dark:from-gray-900 dark:via-black dark:to-gray-900 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-white dark:bg-gray-900 flex items-center justify-center z-50">
       <div className="flex flex-col items-center gap-8 animate-fade-in">
         {/* Logo or Brand Area */}
         <div className="relative">

@@ -88,7 +88,7 @@ export const CustomCheckBox = (props: CustomChoiceProps) => {
         <input
           type="checkbox"
           checked
-          className="peer h-5 w-5 cursor-pointer transition-all appearance-none rounded shadow hover:shadow-md border border-slate-300 checked:bg-blue-400 checked:border-slate-800"
+          className="peer h-5 w-5 cursor-pointer transition-all appearance-none rounded shadow hover:shadow-md border border-slate-300 dark:border-gray-600 checked:bg-blue-400 checked:border-slate-800"
           id="check"
           disabled={!props.label}
           {...(props.label ? { ...props.meta } : {})}
@@ -166,7 +166,7 @@ export const CustomRadio = (props: CustomChoiceProps) => {
         <input
           name="framework"
           type="radio"
-          className="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all"
+          className="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 dark:border-gray-600 checked:border-slate-400 transition-all"
           id="html"
           disabled={!props.label}
           {...(props.label ? { ...props.meta } : {})}

@@ -23,7 +23,7 @@ const alertStyles = {
   },
   info: {
     container:
-      "bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border-l-4 border-blue-500 dark:border-blue-400",
+      " bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 dark:border-blue-400",
     icon: "text-blue-600 dark:text-blue-400",
     text: "text-blue-700 dark:text-blue-300",
   },

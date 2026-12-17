@@ -23,7 +23,7 @@ export const MultipleChoiceQuestion: React.FC<MultipleChoiceQuestionProps> = ({
     return `Question ${question.questionId}`;
   }, [question.parentcontent, question.questionId]);
   return (
-    <div className="space-y-4 p-3 sm:p-6 bg-white rounded-lg border shadow-sm">
+    <div className="space-y-4 p-3 sm:p-6 bg-white dark:bg-gray-800 rounded-lg border shadow-sm">
       <div className="question_label bg-black rounded-lg text-white p-2">
         <p className="font-bold break-words">{contentTitle}</p>
       </div>
@@ -39,7 +39,7 @@ export const MultipleChoiceQuestion: React.FC<MultipleChoiceQuestionProps> = ({
           )}
           {question.score !== undefined && question.score > 0 && (
             <span
-              className="ml-2 inline-flex items-center rounded-full bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5"
+              className="ml-2 inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 text-xs font-bold px-2 py-0.5"
               aria-label={`This question is worth ${question.score} points`}
             >
               {question.score} pts
@@ -48,7 +48,7 @@ export const MultipleChoiceQuestion: React.FC<MultipleChoiceQuestionProps> = ({
         </div>
       </div>
       <div className="flex justify-between items-center">
-        <p className="text-sm font-medium text-gray-600">Select one option:</p>
+        <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Select one option:</p>
 
         {Array.isArray(currentResponse) &&
         (currentResponse as number[]).length > 0 ? (
@@ -83,7 +83,7 @@ export const MultipleChoiceQuestion: React.FC<MultipleChoiceQuestionProps> = ({
                   //?Checkbox answer in Array of number
                   updateResponse(question._id ?? "", [choiceValue]);
                 }}
-                className="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 focus:ring-blue-500 focus:ring-2"
+                className="w-5 h-5 text-blue-600 bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600 focus:ring-blue-500 focus:ring-2"
                 disabled={false}
               />
               <span className="choice-option-text">{choice.content}</span>

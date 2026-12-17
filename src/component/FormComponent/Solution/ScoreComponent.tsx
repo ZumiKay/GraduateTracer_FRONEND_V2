@@ -110,7 +110,7 @@ export const ScoreModeInput = ({
       case "error":
         return "text-red-600";
       default:
-        return "text-gray-600";
+        return "text-gray-600 dark:text-gray-400";
     }
   };
 
@@ -129,18 +129,18 @@ export const ScoreModeInput = ({
   };
 
   return (
-    <Card className="w-full p-4 sm:p-8 bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-50 border-2 border-blue-200 shadow-lg hover:shadow-xl transition-all duration-300">
+    <Card className="w-full p-4 sm:p-8 bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 shadow-lg hover:shadow-xl transition-all duration-300">
       <div className="space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-gray-100 flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center">
               <span className="text-white text-sm">★</span>
             </div>
             Score Entry
           </h3>
           {scoreStatus === "success" && Number(score) > 0 && (
-            <div className="flex items-center gap-2 text-green-600 bg-green-50 px-3 py-1.5 rounded-full">
+            <div className="flex items-center gap-2 text-green-600 bg-green-50 dark:bg-green-900/20 px-3 py-1.5 rounded-full">
               <CheckCircleIcon className="w-6 h-6" />
               <span className="text-base font-bold">Excellent!</span>
             </div>
@@ -150,13 +150,13 @@ export const ScoreModeInput = ({
         {/* Score Input Section */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <label className="text-base font-bold text-slate-800 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs">
+            <label className="text-base font-bold text-slate-800 dark:text-gray-100 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 text-xs">
                 🎯
               </span>
               Score
             </label>
-            <span className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
+            <span className="text-xs text-slate-500 bg-slate-100 dark:bg-gray-700 px-2 py-1 rounded">
               Press Tab to move to feedback
             </span>
           </div>
@@ -175,9 +175,9 @@ export const ScoreModeInput = ({
               className="flex-1 min-w-0"
               size="lg"
               classNames={{
-                input: "text-3xl font-black text-center text-blue-700",
+                input: "text-3xl font-black text-center text-blue-700 dark:text-blue-300",
                 inputWrapper:
-                  "border-3 border-blue-300 shadow-md hover:border-blue-400 transition-colors h-20",
+                  "border-3 border-blue-300 dark:border-blue-700 shadow-md hover:border-blue-400 transition-colors h-20",
               }}
               isInvalid={!!error}
               errorMessage={error}
@@ -185,8 +185,8 @@ export const ScoreModeInput = ({
             <div className="flex flex-col items-center gap-2 sm:min-w-[120px]">
               <div className="text-3xl sm:text-5xl font-black text-slate-300">/</div>
             </div>
-            <div className="flex flex-col items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl px-3 py-2 sm:px-6 sm:py-4 min-w-[72px] sm:min-w-[120px] border-3 border-purple-200 shadow-md">
-              <div className="text-2xl sm:text-4xl font-black text-purple-700">
+            <div className="flex flex-col items-center justify-center bg-purple-100 dark:bg-purple-900/30 rounded-2xl px-3 py-2 sm:px-6 sm:py-4 min-w-[72px] sm:min-w-[120px] border-3 border-purple-200 dark:border-purple-800 shadow-md">
+              <div className="text-2xl sm:text-4xl font-black text-purple-700 dark:text-purple-300">
                 {maxScore}
               </div>
               <div className="text-xs text-purple-600 font-bold uppercase tracking-wide mt-1">
@@ -196,9 +196,9 @@ export const ScoreModeInput = ({
           </div>
 
           {/* Large Percentage Display */}
-          <div className="bg-white rounded-xl p-3 sm:p-5 border-2 border-slate-200 shadow-inner">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 sm:p-5 border-2 border-slate-200 dark:border-gray-700 shadow-inner">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-bold text-slate-700">Progress</span>
+              <span className="text-sm font-bold text-slate-700 dark:text-gray-300">Progress</span>
               <div className={`text-3xl font-black ${getColorClass()}`}>
                 {scorePercentage.toFixed(0)}%
               </div>
@@ -211,13 +211,13 @@ export const ScoreModeInput = ({
               size="lg"
               className="h-4"
               classNames={{
-                track: "bg-slate-200",
+                track: "bg-slate-200 dark:bg-gray-600",
                 indicator: "shadow-md",
               }}
             />
 
             {/* Score Status Text */}
-            <div className="text-sm text-slate-600 text-center font-medium mt-3">
+            <div className="text-sm text-slate-600 dark:text-gray-400 text-center font-medium mt-3">
               {localScore === 0
                 ? "✏️ Enter a score to get started"
                 : localScore === maxScore
@@ -235,8 +235,8 @@ export const ScoreModeInput = ({
 
         {/* Comment Section */}
         <div className="space-y-3">
-          <label className="text-base font-bold text-slate-800 flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 text-xs">
+          <label className="text-base font-bold text-slate-800 dark:text-gray-100 flex items-center gap-2">
+            <span className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center text-amber-600 text-xs">
               💬
             </span>
             Feedback{" "}
@@ -256,7 +256,7 @@ export const ScoreModeInput = ({
             classNames={{
               input: "text-base",
               inputWrapper:
-                "border-2 border-slate-300 shadow-sm hover:border-blue-300 transition-colors",
+                "border-2 border-slate-300 dark:border-gray-600 shadow-sm hover:border-blue-300 transition-colors",
             }}
             maxLength={500}
           />
@@ -276,9 +276,9 @@ export const ScoreModeInput = ({
 
         {/* Error Message */}
         {error && (
-          <div className="flex items-center gap-3 p-4 bg-red-50 border-2 border-red-300 rounded-xl shadow-sm">
+          <div className="flex items-center gap-3 p-4 bg-red-50 dark:bg-red-900/20 border-2 border-red-300 dark:border-red-700 rounded-xl shadow-sm">
             <ExclamationCircleIcon className="w-6 h-6 text-red-600 flex-shrink-0" />
-            <span className="text-base font-medium text-red-700">{error}</span>
+            <span className="text-base font-medium text-red-700 dark:text-red-300">{error}</span>
           </div>
         )}
       </div>

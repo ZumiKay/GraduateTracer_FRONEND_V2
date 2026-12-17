@@ -29,7 +29,7 @@ const ErrorBanner = memo(
   ({ errorCount, onNavigateToOverview }: ErrorBannerProps) => (
     <div
       onClick={onNavigateToOverview}
-      className="p-3 sm:p-4 bg-red-50 border border-red-200 rounded-lg dark:bg-gray-700 cursor-pointer hover:bg-red-100 dark:hover:bg-gray-600 transition-colors"
+      className="p-3 sm:p-4 bg-red-50 border border-red-200 dark:border-red-800 rounded-lg dark:bg-gray-700 cursor-pointer hover:bg-red-100 dark:hover:bg-gray-600 transition-colors"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -52,7 +52,7 @@ interface ConditionalBannerProps {
 }
 
 const ConditionalBanner = memo(({ count }: ConditionalBannerProps) => (
-  <div className="p-3 sm:p-4 bg-blue-50 border border-blue-200 rounded-lg dark:bg-gray-700">
+  <div className="p-3 sm:p-4 bg-blue-50 border border-blue-200 dark:border-blue-800 rounded-lg dark:bg-gray-700">
     <h3 className="text-sm font-medium text-blue-800 dark:text-white">
       Conditional Questions Detected
     </h3>

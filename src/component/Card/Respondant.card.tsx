@@ -84,9 +84,6 @@ const Respondant_Question_Card = memo(
     const colorAccentStyle = useMemo(
       () => ({
         backgroundColor: color,
-        background: color
-          ? `linear-gradient(135deg, ${color}, ${color}dd)`
-          : undefined,
       }),
       [color],
     );
@@ -425,9 +422,7 @@ const Respondant_Question_Card = memo(
             : "hover:shadow-xl hover:border-gray-200 dark:hover:border-gray-600 hover:-translate-y-1"
         }`}
       >
-        <div style={colorAccentStyle} className="h-2 sm:h-3 w-full relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-        </div>
+        <div style={colorAccentStyle} className="h-2 sm:h-3 w-full" />
 
         <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3">
           <Chip
@@ -459,7 +454,7 @@ const Respondant_Question_Card = memo(
             <div
               className={`tiptab_container w-full ${
                 content.type !== QuestionType.Text
-                  ? "pb-3 sm:pb-4 border-b border-gray-200"
+                  ? "pb-3 sm:pb-4 border-b border-gray-200 dark:border-gray-700"
                   : ""
               } dark:bg-white dark:rounded-md dark:p-2`}
             >
@@ -477,7 +472,7 @@ const Respondant_Question_Card = memo(
               className={`answer_container w-full min-h-[50px] sm:min-h-[60px] p-3 sm:p-4 rounded-lg border transition-colors duration-200 ${
                 isDisable
                   ? "bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
-                  : "bg-gradient-to-br from-gray-50 to-gray-100/50 dark:from-gray-700/50 dark:to-gray-600/50 border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500"
+                  : " bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500"
               }`}
             >
               {answers}

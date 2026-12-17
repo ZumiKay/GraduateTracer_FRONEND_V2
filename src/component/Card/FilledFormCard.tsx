@@ -16,7 +16,7 @@ const SelectionCheckbox = memo(({ isSelect }: { isSelect: boolean }) => (
       className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all duration-200 shadow-sm ${
         isSelect
           ? "bg-blue-500 border-blue-500 shadow-blue-200"
-          : "border-gray-300 hover:border-blue-400 hover:shadow-md bg-white"
+          : "border-gray-300 dark:border-gray-600 hover:border-blue-400 hover:shadow-md bg-white dark:bg-gray-800"
       }`}
     >
       {isSelect && (
@@ -68,8 +68,8 @@ const FilledFormCard: React.FC<FilledFormCardProps> = ({
   const cardClassName = useMemo(() => {
     return `h-fit cursor-pointer transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 ${
       isSelect
-        ? "ring-2 ring-blue-500 shadow-xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700"
-        : "hover:shadow-lg border-green-200 dark:border-green-700 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20"
+        ? "ring-2 ring-blue-500 shadow-xl bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700"
+        : "hover:shadow-lg border-green-200 dark:border-green-700 bg-green-50 dark:bg-green-900/20"
     } ${
       isManage ? "hover:scale-[1.02] select-none" : ""
     } rounded-xl border-2 dark:bg-gray-800`;
@@ -168,7 +168,7 @@ const FilledFormCard: React.FC<FilledFormCardProps> = ({
 
           {/* Score Card for Quiz */}
           {isQuiz && data.submittedResult?.totalScore !== undefined && (
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-lg p-4 border-2 border-blue-200 dark:border-blue-700">
+            <div className=" bg-blue-50 dark:bg-blue-900/30 rounded-lg p-4 border-2 border-blue-200 dark:border-blue-700">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-1">

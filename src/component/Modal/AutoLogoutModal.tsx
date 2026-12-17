@@ -115,7 +115,7 @@ export const AutoLogoutModal: React.FC<AutoLogoutModalProps> = ({
       }}
     >
       <ModalContent className="border border-red-200/80 dark:border-red-900/50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl rounded-2xl overflow-hidden">
-        <div className="h-1.5 bg-gradient-to-r from-red-500 via-rose-500 to-amber-500 w-full" />
+        <div className="h-1.5 bg-red-500 w-full" />
         
         <ModalHeader className="flex flex-col items-center text-center pt-6 pb-2 px-6">
           <div className="relative mb-3">

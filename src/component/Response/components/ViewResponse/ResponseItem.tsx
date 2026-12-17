@@ -146,12 +146,12 @@ const ResponseItem = React.memo<ResponseItemProps>(
       return (
         <div className="space-y-4">
           {isQuizForm && answerKeyRange && (
-            <div className="bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50 border-2 border-green-400 rounded-xl p-4 shadow-sm">
+            <div className=" bg-green-50 dark:bg-green-900/20 border-2 border-green-400 rounded-xl p-4 shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center">
-                  <span className="text-green-700 text-xs font-bold">✓</span>
+                <div className="w-6 h-6 rounded-full bg-green-200 dark:bg-green-800/40 flex items-center justify-center">
+                  <span className="text-green-700 dark:text-green-300 text-xs font-bold">✓</span>
                 </div>
-                <span className="text-sm font-bold text-green-800 uppercase tracking-wider">
+                <span className="text-sm font-bold text-green-800 dark:text-green-200 uppercase tracking-wider">
                   Answer Key
                 </span>
               </div>
@@ -168,12 +168,12 @@ const ResponseItem = React.memo<ResponseItemProps>(
           )}
 
           {/* User Response */}
-          <div className="bg-white border-2 border-blue-300 rounded-xl p-4 shadow-sm">
+          <div className="bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-700 rounded-xl p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                 <span className="text-blue-600 text-xs font-bold">✎</span>
               </div>
-              <span className="text-sm font-bold text-gray-800 uppercase tracking-wider">
+              <span className="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wider">
                 User Response
               </span>
             </div>
@@ -205,9 +205,9 @@ const ResponseItem = React.memo<ResponseItemProps>(
       return (
         <div className="space-y-4">
           {/* All Options with Correct Answer & User Selection */}
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 sm:p-4">
+          <div className="bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-700 rounded-xl p-3 sm:p-4">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-sm font-bold text-gray-700 uppercase tracking-wider">
+              <span className="text-sm font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                 Options
               </span>
               {question.type === QuestionType.CheckBox && (
@@ -227,14 +227,14 @@ const ResponseItem = React.memo<ResponseItemProps>(
                     key={`option-${question._id}-${idx}`}
                     className={`flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-lg border-2 transition-all ${
                       isUserSelected && isCorrectAnswer
-                        ? "bg-green-50 border-green-400"
+                        ? "bg-green-50 dark:bg-green-900/20 border-green-400"
                         : isUserSelected && !isCorrectAnswer && isQuizForm
-                          ? "bg-red-50 border-red-300"
+                          ? "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-700"
                           : isCorrectAnswer && isQuizForm
-                            ? "bg-green-50 border-green-300 border-dashed"
+                            ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-700 border-dashed"
                             : isUserSelected
-                              ? "bg-blue-50 border-blue-300"
-                              : "bg-white border-gray-200"
+                              ? "bg-blue-50 dark:bg-blue-900/20 border-blue-300 dark:border-blue-700"
+                              : "bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700"
                     }`}
                   >
                     <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -242,14 +242,14 @@ const ResponseItem = React.memo<ResponseItemProps>(
                         className={`w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${
                           isUserSelected
                             ? "bg-blue-500 text-white"
-                            : "bg-gray-200 text-gray-600"
+                            : "bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-400"
                         }`}
                       >
                         {optionIdx + 1}
                       </div>
                       <span
                         className={`font-medium break-words min-w-0 ${
-                          isUserSelected ? "text-gray-900" : "text-gray-600"
+                          isUserSelected ? "text-gray-900 dark:text-gray-100" : "text-gray-600 dark:text-gray-400"
                         }`}
                       >
                         {option.content}
@@ -290,12 +290,12 @@ const ResponseItem = React.memo<ResponseItemProps>(
           </div>
 
           {/* User Response Summary */}
-          <div className="bg-white border-2 border-blue-300 rounded-xl p-4 shadow-sm">
+          <div className="bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-700 rounded-xl p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                 <span className="text-blue-600 text-xs font-bold">✎</span>
               </div>
-              <span className="text-sm font-bold text-gray-800 uppercase tracking-wider">
+              <span className="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wider">
                 User Response
               </span>
             </div>
@@ -406,14 +406,14 @@ const ResponseItem = React.memo<ResponseItemProps>(
               );
 
               return (
-                <div className="bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50 border-2 border-green-400 rounded-xl p-4 shadow-sm">
+                <div className=" bg-green-50 dark:bg-green-900/20 border-2 border-green-400 rounded-xl p-4 shadow-sm">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center">
-                      <span className="text-green-700 text-xs font-bold">
+                    <div className="w-6 h-6 rounded-full bg-green-200 dark:bg-green-800/40 flex items-center justify-center">
+                      <span className="text-green-700 dark:text-green-300 text-xs font-bold">
                         ✓
                       </span>
                     </div>
-                    <span className="text-sm font-bold text-green-800 uppercase tracking-wider">
+                    <span className="text-sm font-bold text-green-800 dark:text-green-200 uppercase tracking-wider">
                       Correct Answer
                     </span>
                   </div>
@@ -452,7 +452,7 @@ const ResponseItem = React.memo<ResponseItemProps>(
                   key={val.key as never}
                   variant="flat"
                   color="primary"
-                  className="font-bold text-black"
+                  className="font-bold text-black dark:text-white"
                 >
                   {val.val}
                 </Chip>
@@ -565,7 +565,7 @@ const ResponseItem = React.memo<ResponseItemProps>(
       }
 
       return (
-        <span className="font-medium text-green-900">{String(answerData)}</span>
+        <span className="font-medium text-green-900 dark:text-green-200">{String(answerData)}</span>
       );
     };
 
@@ -576,32 +576,32 @@ const ResponseItem = React.memo<ResponseItemProps>(
       return (
         <div className="space-y-4">
           {isQuizForm && hasAnswerKey && (
-            <div className="bg-gradient-to-r from-green-50 via-emerald-50 to-teal-50 border-2 border-green-400 rounded-xl p-4 shadow-sm">
+            <div className=" bg-green-50 dark:bg-green-900/20 border-2 border-green-400 rounded-xl p-4 shadow-sm">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-green-200 to-green-300 flex items-center justify-center">
-                  <span className="text-green-700 text-xs font-bold">✓</span>
+                <div className="w-6 h-6 rounded-full bg-green-200 dark:bg-green-800/40 flex items-center justify-center">
+                  <span className="text-green-700 dark:text-green-300 text-xs font-bold">✓</span>
                 </div>
-                <span className="text-sm font-bold text-green-800 uppercase tracking-wider">
+                <span className="text-sm font-bold text-green-800 dark:text-green-200 uppercase tracking-wider">
                   Answer Key
                 </span>
               </div>
-              <div className="text-green-900 font-medium break-words min-w-0">
+              <div className="text-green-900 dark:text-green-200 font-medium break-words min-w-0">
                 {renderAnswerKey(question.answer)}
               </div>
             </div>
           )}
 
           {/* User Response */}
-          <div className="bg-white border-2 border-blue-300 rounded-xl p-4 shadow-sm">
+          <div className="bg-white dark:bg-gray-800 border-2 border-blue-300 dark:border-blue-700 rounded-xl p-4 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
                 <span className="text-blue-600 text-xs font-bold">✎</span>
               </div>
-              <span className="text-sm font-bold text-gray-800 uppercase tracking-wider">
+              <span className="text-sm font-bold text-gray-800 dark:text-gray-100 uppercase tracking-wider">
                 User Response
               </span>
             </div>
-            <div className="text-gray-900 break-words min-w-0">
+            <div className="text-gray-900 dark:text-gray-100 break-words min-w-0">
               {renderResponseValue(resp.response) || (
                 <Chip
                   size="sm"
@@ -663,7 +663,7 @@ const ResponseItem = React.memo<ResponseItemProps>(
 
               {/* Question Title - Larger display */}
               {question?.title && (
-                <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-3 sm:p-6 border-l-4 border-primary">
+                <div className=" bg-gray-50 dark:bg-gray-700/50 rounded-xl p-3 sm:p-6 border-l-4 border-primary">
                   <div className="text-base sm:text-lg break-words min-w-0">
                     <StyledTiptap
                       value={question.title as never}
@@ -680,7 +680,7 @@ const ResponseItem = React.memo<ResponseItemProps>(
     }
 
     return (
-      <Card className="shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-200 hover:border-blue-300 bg-gradient-to-br from-white to-gray-50 dark:bg-black">
+      <Card className="shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-gray-200 dark:border-gray-700 hover:border-blue-300 bg-white dark:bg-gray-800">
         {question.parentcontent && (
           <div className="w-full h-fit p-3 dark:text-black">
             <ConditionalIndicator
@@ -727,8 +727,8 @@ const ResponseItem = React.memo<ResponseItemProps>(
 
               {/* Question Title */}
               {question?.title && (
-                <div className="bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 rounded-xl p-3 sm:p-6 border-l-4 border-blue-600 shadow-sm">
-                  <div className="text-base font-medium text-gray-800 break-words min-w-0">
+                <div className=" bg-blue-50 dark:bg-blue-900/20 rounded-xl p-3 sm:p-6 border-l-4 border-blue-600 shadow-sm">
+                  <div className="text-base font-medium text-gray-800 dark:text-gray-100 break-words min-w-0">
                     <StyledTiptap
                       value={question.title as never}
                       readonly
@@ -744,11 +744,11 @@ const ResponseItem = React.memo<ResponseItemProps>(
             {isQuizForm ? (
               <div className="flex flex-col items-stretch md:items-end gap-3 w-full md:w-auto md:min-w-[160px] empty:hidden">
                 {!canScore ? (
-                  <div className="bg-gradient-to-br from-purple-100 via-purple-50 to-pink-100 rounded-2xl px-4 py-3 sm:px-6 sm:py-5 text-center border-2 border-purple-300 shadow-lg hover:shadow-xl transition-all duration-200">
-                    <div className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
+                  <div className=" bg-purple-100 dark:bg-purple-900/30 rounded-2xl px-4 py-3 sm:px-6 sm:py-5 text-center border-2 border-purple-300 dark:border-purple-700 shadow-lg hover:shadow-xl transition-all duration-200">
+                    <div className="text-3xl sm:text-4xl font-extrabold text-purple-600">
                       {resp.score || 0}
                     </div>
-                    <div className="text-base text-purple-700 font-bold mt-1">
+                    <div className="text-base text-purple-700 dark:text-purple-300 font-bold mt-1">
                       / {question?.score || 0}
                     </div>
                     <div className="text-xs text-purple-600 uppercase tracking-widest mt-2 font-semibold">
@@ -767,8 +767,8 @@ const ResponseItem = React.memo<ResponseItemProps>(
           responseId &&
           question._id &&
           !isResponseEmpty(resp.response, resp.question.type) ? (
-            <div className="mt-5 pt-4 sm:mt-8 sm:pt-6 border-t-2 border-dashed border-gray-300">
-              <div className="bg-gray-50 rounded-xl p-3 sm:p-6 shadow-inner">
+            <div className="mt-5 pt-4 sm:mt-8 sm:pt-6 border-t-2 border-dashed border-gray-300 dark:border-gray-600">
+              <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-3 sm:p-6 shadow-inner">
                 <ScoreModeInput
                   maxScore={question?.score || 0}
                   initialScore={resp.score || 0}

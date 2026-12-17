@@ -46,8 +46,8 @@ const HeaderSection = memo(
           variant="flat"
           className={`font-bold text-white transition-all duration-200 ${
             isManage
-              ? "bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 shadow-lg"
-              : "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg"
+              ? " bg-red-500 hover:bg-red-600 shadow-lg"
+              : " bg-blue-500 hover:bg-blue-600 shadow-lg"
           }`}
           onPress={onManageToggle}
           isDisabled={isDeleting}
@@ -57,7 +57,7 @@ const HeaderSection = memo(
         {isManage && selectedCard.size > 0 && (
           <Button
             variant="flat"
-            className="font-bold text-white bg-gradient-to-r from-gray-500 to-gray-600 hover:from-gray-600 hover:to-gray-700 shadow-lg transition-all duration-200"
+            className="font-bold text-white bg-gray-500 hover:bg-gray-600 shadow-lg transition-all duration-200"
             onPress={onDeletePress}
             isLoading={isDeleting}
             isDisabled={isDeleting}
@@ -472,7 +472,7 @@ function Dashboard() {
         <CreateForm open={selector.createform} setopen={handleCreateFormModalClose} />
       )}
 
-      <div className="w-full p-3 sm:p-6 h-full flex flex-col gap-y-5 sm:gap-y-8 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 min-h-screen">
+      <div className="w-full p-3 sm:p-6 h-full flex flex-col gap-y-5 sm:gap-y-8 bg-gray-50 dark:bg-gray-900 min-h-screen">
         <HeaderSection
           isManage={isManage}
           filterState={Filterstate}

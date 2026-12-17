@@ -12,6 +12,7 @@ import {
   SubmittionProcessionReturnType,
 } from "../Response.type";
 import { SessionVerificationResponse } from "../../../hooks/useFormsessionAPI";
+import { shouldRetryQuery } from "../../../hooks/ReactQueryClient";
 import { SessionState } from "../../../redux/user.store";
 import { generateStorageKey } from "../../../helperFunc";
 
@@ -198,11 +199,10 @@ const useRespondentFormPaginaition = ({
     queryFn,
     staleTime: 5 * 60 * 1000, // 5 minutes
     enabled: Boolean(enabled && formId && currentPage && currentPage >= 1),
-    retry: (failureCount, error: Error) => {
-      const status = (error as unknown as { status?: number }).status;
-      if (status === 401) return false;
-      return failureCount < 2; // Max 2 retries
-    },
+    // No retry for 4xx (form closed, not found, not logged in): the answer
+    // won't change, and each retry is another error in the console
+    retry: (failureCount, error: Error) =>
+      shouldRetryQuery(failureCount, error) && failureCount < 2,
     refetchOnWindowFocus: false,
     refetchOnMount: false,
     refetchInterval: false,

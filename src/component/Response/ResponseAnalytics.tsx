@@ -124,7 +124,7 @@ const ResponseAnalytics: React.FC<ResponseAnalyticsProps> = ({
       <div className="flex justify-between items-center flex-wrap gap-4">
         <div>
           <h2 className="text-2xl font-bold">Response Analytics</h2>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             Insights and statistics for {form.title}
           </p>
         </div>
@@ -187,7 +187,7 @@ const ResponseAnalytics: React.FC<ResponseAnalyticsProps> = ({
             <div className="flex items-center justify-center h-64">
               <div className="text-center">
                 <FiRefreshCw className="animate-spin text-4xl text-blue-500 mx-auto mb-4" />
-                <p className="text-gray-600">Loading analytics...</p>
+                <p className="text-gray-600 dark:text-gray-400">Loading analytics...</p>
               </div>
             </div>
           ) : !analytics || analytics.isResponse === false ? (
@@ -197,7 +197,7 @@ const ResponseAnalytics: React.FC<ResponseAnalyticsProps> = ({
                 <h3 className="text-xl font-semibold mb-2">
                   No Analytics Data
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-400">
                   Analytics data will appear here once you have responses to
                   your form.
                 </p>

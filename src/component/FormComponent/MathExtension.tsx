@@ -67,13 +67,13 @@ const InlineMathView: React.FC<NodeViewProps> = ({
               editor.commands.focus();
             }
           }}
-          className="border border-blue-400 rounded px-1 text-sm font-mono bg-white"
+          className="border border-blue-400 rounded px-1 text-sm font-mono bg-white dark:bg-gray-800"
           style={{ width: Math.max(80, draft.length * 8) + "px" }}
         />
       ) : (
         <span
           className={`math-inline rounded px-0.5 transition-colors ${
-            selected ? "ring-2 ring-blue-400 bg-blue-50" : ""
+            selected ? "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20" : ""
           } ${editor.isEditable ? "cursor-pointer hover:bg-blue-50" : ""}`}
           onClick={() => {
             if (editor.isEditable) setEditing(true);
@@ -166,14 +166,14 @@ const DisplayMathView: React.FC<NodeViewProps> = ({
                 removeBlock();
               }
             }}
-            className="w-full border border-blue-400 rounded p-2 pr-11 text-sm font-mono bg-white resize-none"
+            className="w-full border border-blue-400 rounded p-2 pr-11 text-sm font-mono bg-white dark:bg-gray-800 resize-none"
             rows={3}
             placeholder="Enter LaTeX… (Ctrl+Enter to confirm, Backspace when empty to delete)"
           />
         ) : (
           <div
             className={`text-center py-2 rounded transition-colors ${
-              selected ? "ring-2 ring-blue-400 bg-blue-50" : ""
+              selected ? "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20" : ""
             } ${editor.isEditable ? "cursor-pointer hover:bg-blue-50" : ""}`}
             onClick={() => {
               if (editor.isEditable) setEditing(true);

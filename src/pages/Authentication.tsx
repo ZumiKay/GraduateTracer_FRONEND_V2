@@ -19,8 +19,6 @@ import { ForgotPasswordType, Logindatatype } from "../types/Login.types";
 import PictureBreakAndCombine from "../component/Animation/LogoAnimated";
 import ApiRequest from "../hooks/APIHook/ApiHook";
 import SuccessToast, { ErrorToast, InfoToast } from "../component/Modal/AlertModal";
-import ReactDomSever from "react-dom/server";
-import EmailTemplate from "../component/FormComponent/EmailTemplate";
 import { memo, useMemo } from "react";
 import PrivacyPolicy from "../component/Cookie/PrivacyPolicy";
 import { FiMail, FiLock, FiUser, FiShield } from "react-icons/fi";
@@ -250,14 +248,14 @@ const ForgotPasswordActions = memo(
         type="submit"
         isLoading={loading}
         isDisabled={submitDisabled}
-        className="text-white font-bold bg-gradient-to-r from-primary to-secondary w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
+        className="text-white font-bold bg-primary w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
       >
         Next
       </Button>
       <Button
         type="button"
         onPress={onCancel}
-        className="text-white font-bold bg-gradient-to-r from-red-400 to-red-500 hover:from-red-500 hover:to-red-600 w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md"
+        className="text-white font-bold bg-red-400 hover:bg-red-500 w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md"
       >
         Cancel
       </Button>
@@ -407,7 +405,7 @@ const AuthForm = memo(
                 type="submit"
                 isLoading={loading}
                 isDisabled={submitDisabled}
-                className="text-white font-bold bg-gradient-to-r from-success to-lightsucess w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
+                className="text-white font-bold bg-success w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
                 startContent={!loading && <FiUser className="text-lg shrink-0" />}
               >
                 {loading ? "Creating..." : "Create Account"}
@@ -420,7 +418,7 @@ const AuthForm = memo(
                 type="submit"
                 isLoading={loading}
                 isDisabled={submitDisabled}
-                className="text-white font-bold bg-gradient-to-r from-primary to-secondary w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
+                className="text-white font-bold bg-primary w-full sm:flex-1 h-[44px] sm:h-[45px] rounded-lg transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg"
                 startContent={!loading && <FiLock className="text-lg shrink-0" />}
               >
                 {loading ? "Signing In..." : "Sign In"}
@@ -704,16 +702,18 @@ export default function AuthenticationPage() {
               url: "/registeruser",
             };
           case "forgot": {
-            const html = ReactDomSever.renderToStaticMarkup(<EmailTemplate />);
+            // The server builds the email; the code is checked again when
+            // the new password is set
             const forgotData =
               forgot?.ty === "vfy"
-                ? { ty: "vfy", email: logindata.email, html }
+                ? { ty: "vfy", email: logindata.email }
                 : forgot?.ty === "confirm"
                   ? { ty: "confirm", email: logindata.email, code: forgot.code }
                   : forgot?.ty === "change"
                     ? {
                         ty: "change",
                         email: logindata.email,
+                        code: forgot.code,
                         password: logindata.password,
                       }
                     : {};
@@ -811,7 +811,8 @@ export default function AuthenticationPage() {
             title: "Verified",
             content: "Code verified successfully",
           });
-          setforgot({ ty: "change" });
+          // Keep the code: the server checks it again with the new password
+          setforgot((prev) => ({ ty: "change", code: prev?.code }));
         } else if (forgot?.ty === "change") {
           setforgot(undefined);
           setlogindata((prev) => ({ ...prev, email: "" }));
@@ -873,12 +874,12 @@ export default function AuthenticationPage() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-br from-success via-primary to-secondary dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex flex-col items-center justify-center p-3 sm:p-4 md:p-6 lg:p-8 py-6 sm:py-10">
+    <div className="w-full min-h-screen bg-success dark:bg-gray-900 flex flex-col items-center justify-center p-3 sm:p-4 md:p-6 lg:p-8 py-6 sm:py-10">
       <div className="w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-5xl xl:max-w-6xl h-auto min-h-0 lg:min-h-[640px] flex flex-col lg:flex-row items-stretch justify-center shadow-2xl rounded-2xl sm:rounded-3xl overflow-hidden bg-white/5 dark:bg-gray-800/20 backdrop-blur-sm border border-white/10">
         {/* Banner */}
         <div className="banner order-2 lg:order-1 w-full lg:w-1/2 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md flex flex-col items-center justify-center gap-y-6 sm:gap-y-8 p-6 sm:p-8 lg:p-12 relative overflow-hidden">
           {/* Background banner */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none" />
+          <div className="absolute inset-0 bg-primary/5 pointer-events-none" />
           <div className="absolute top-0 right-0 w-24 sm:w-32 h-24 sm:h-32 bg-primary/10 rounded-full -translate-y-12 sm:-translate-y-16 translate-x-12 sm:translate-x-16 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-20 sm:w-24 h-20 sm:h-24 bg-secondary/10 rounded-full translate-y-10 sm:translate-y-12 -translate-x-10 sm:-translate-x-12 pointer-events-none" />
 
@@ -888,7 +889,7 @@ export default function AuthenticationPage() {
             </div>
 
             <div className="text-center space-y-2 sm:space-y-4">
-              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary dark:text-lightsecondary">
                 Graduate Tracer
               </h3>
               <p className="text-xs sm:text-base lg:text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-md px-2 sm:px-0">
@@ -907,7 +908,7 @@ export default function AuthenticationPage() {
         </div>
 
         {/* Authentication Form */}
-        <div className="authentication_page order-1 lg:order-2 w-full lg:w-1/2 bg-gradient-to-br from-primary via-primary-600 to-secondary flex flex-col items-center justify-center gap-y-6 sm:gap-y-8 p-6 sm:p-8 lg:p-12 relative overflow-hidden">
+        <div className="authentication_page order-1 lg:order-2 w-full lg:w-1/2 bg-primary flex flex-col items-center justify-center gap-y-6 sm:gap-y-8 p-6 sm:p-8 lg:p-12 relative overflow-hidden">
           {/* Flying Logos Background */}
           <FlyingLogos />
 

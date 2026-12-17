@@ -25,7 +25,7 @@ export const GuestForm: React.FC<GuestFormProps> = ({
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center mx-auto shadow-lg">
+        <div className="w-16 h-16 bg-emerald-500 rounded-xl flex items-center justify-center mx-auto shadow-lg">
           <FiUserCheck className="w-8 h-8 text-white" />
         </div>
         <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">
@@ -114,7 +114,7 @@ export const GuestForm: React.FC<GuestFormProps> = ({
             color="secondary"
             size="lg"
             radius="lg"
-            className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
+            className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-lg transition-all duration-200 transform hover:scale-[1.02]"
             isLoading={isLoading}
             startContent={<FiUserCheck className="w-4 h-4" />}
           >
