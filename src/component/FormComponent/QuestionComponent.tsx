@@ -537,7 +537,7 @@ const QuestionComponent = memo(
           </div>
         )}
         <div
-          className={`w-full max-w-full min-w-0 h-fit flex flex-col rounded-xl sm:rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow duration-300 border-l-4 sm:border-l-6 md:border-l-8 items-center gap-y-3 sm:gap-y-4 md:gap-y-5 py-4 sm:py-6 relative dark:border-gray-700 px-2 sm:px-4 ${
+          className={`w-full max-w-full min-w-0 h-fit flex flex-col rounded-xl sm:rounded-2xl bg-white dark:bg-gray-800 dark:ring-1 dark:ring-gray-700 shadow-lg hover:shadow-xl transition-shadow duration-300 border-l-4 sm:border-l-6 md:border-l-8 items-center gap-y-3 sm:gap-y-4 md:gap-y-5 py-4 sm:py-6 relative dark:border-gray-700 px-2 sm:px-4 ${
             lockedBy ? "opacity-60" : ""
           }`}
           style={{ borderLeftColor: themeColor }}
@@ -556,8 +556,8 @@ const QuestionComponent = memo(
           </div>
 
           {/* Title and Type Selection */}
-          <div className="text_editor w-full max-w-full min-w-0 bg-gray-50 dark:bg-gray-700 p-2.5 sm:p-4 rounded-xl flex flex-row max-lg:flex-wrap-reverse items-stretch max-lg:items-center  justify-start max-lg:justify-center gap-3 border border-gray-200 dark:border-gray-600">
-            <div className="canvas w-full max-w-full min-w-0 h-full dark:rounded-lg dark:p-2 dark:bg-white min-h-[44px]">
+          <div className="text_editor w-full max-w-full min-w-0 bg-gray-50 dark:bg-gray-700/60 p-2.5 sm:p-4 rounded-xl flex flex-row max-lg:flex-wrap-reverse items-stretch max-lg:items-center  justify-start max-lg:justify-center gap-3 border border-gray-200 dark:border-gray-600">
+            <div className="canvas w-full max-w-full min-w-0 h-full min-h-[44px]">
               <Tiptap
                 qidx={idx}
                 value={value.title as never}

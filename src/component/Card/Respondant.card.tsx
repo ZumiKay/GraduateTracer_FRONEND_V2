@@ -456,7 +456,7 @@ const Respondant_Question_Card = memo(
                 content.type !== QuestionType.Text
                   ? "pb-3 sm:pb-4 border-b border-gray-200 dark:border-gray-700"
                   : ""
-              } dark:bg-white dark:rounded-md dark:p-2`}
+              }`}
             >
               <StyledTiptap
                 value={content.title as JSONContent}

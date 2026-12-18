@@ -114,7 +114,7 @@ const GraphAnalyticsView: React.FC<GraphAnalyticsViewProps> = memo(
                           question.questionType !== QuestionType.Text
                             ? "pb-4 border-b border-gray-200 dark:border-gray-700"
                             : ""
-                        } dark:bg-white dark:rounded-md dark:p-2`}
+                        }`}
                       >
                         <StyledTiptap
                           value={question.questionTitle}

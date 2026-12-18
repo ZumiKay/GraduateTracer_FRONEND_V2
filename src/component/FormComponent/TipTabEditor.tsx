@@ -400,7 +400,7 @@ const Tiptap = ({ value, onChange, readonly }: TipTapProps) => {
     editorProps: {
       attributes: {
         class: `w-full min-h-[40px] text-left h-fit outline-none ${
-          readonly ? "" : "readwrite border-b-2 border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700/50"
+          readonly ? "" : "readwrite border-b-2 border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-900 dark:rounded-t-md dark:px-2"
         }`,
       },
       editable: () => !readonly,

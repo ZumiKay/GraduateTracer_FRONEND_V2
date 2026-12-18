@@ -1,6 +1,8 @@
 .tiptap {
     position: relative;
     color: black;
+    /* Focus underline color, see .readwrite below */
+    --editor-accent: black;
     /* Width of one indent level (see IndentExtension) */
     --editor-indent-step: 2em;
 }
@@ -10,6 +12,12 @@
     .tiptap {
         --editor-indent-step: 1.25em;
     }
+}
+
+/* Dark mode: light text on the dark editor field and dark cards */
+.dark .tiptap {
+    color: #f3f4f6;
+    --editor-accent: #f3f4f6;
 }
 
 .tiptap [data-indent] {
@@ -28,7 +36,7 @@
     height: 3px;
     width: 0;
     /* Start with zero width */
-    background-color: black;
+    background-color: var(--editor-accent);
     animation: fromthemiddle 0.5s ease-in-out forwards;
     /* Apply the animation */
 }
@@ -40,7 +48,7 @@
     left: 50%;
     transform: translateX(-50%);
     height: 3px;
-    background-color: black;
+    background-color: var(--editor-accent);
     animation: tothemiddle 0.5s ease-in-out forwards;
     /* Closing animation */
 }

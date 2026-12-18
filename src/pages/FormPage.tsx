@@ -474,13 +474,17 @@ function FormPage() {
 
   return (
     <div
-      className="formpage relative w-full min-h-screen h-full pb-5"
-      style={formstate.setting?.bg ? { backgroundColor: formstate.setting.bg } : undefined}
+      className="formpage relative w-full min-h-screen h-full pb-5 bg-[var(--form-page-bg,transparent)] dark:bg-gray-950"
+      style={
+        formstate.setting?.bg
+          ? ({ "--form-page-bg": formstate.setting.bg } as React.CSSProperties)
+          : undefined
+      }
     >
       <title>{`${formstate.title} | ${tab.toUpperCase()}`}</title>
 
       {/* Top action header bar */}
-      <div className="w-full flex items-center justify-between px-2.5 sm:px-6 py-1 sm:py-2 border-b border-gray-100 dark:border-gray-800/60 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xs">
+      <div className="w-full flex items-center justify-between px-2.5 sm:px-6 py-1 sm:py-2 border-b border-gray-100 dark:border-gray-800/60 bg-white/50 dark:bg-gray-950/50 backdrop-blur-xs">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <span className="text-[11px] sm:text-sm font-semibold text-gray-500 dark:text-gray-400 capitalize">
             {tab} Mode
@@ -522,7 +526,7 @@ function FormPage() {
         onTouchCancel={handleTouchCancel}
       >
         <Tabs
-          className="w-full h-fit bg-white dark:bg-gray-900"
+          className="w-full h-fit bg-white dark:bg-gray-950"
           variant="underlined"
           selectedKey={selectedKey}
 
@@ -660,7 +664,7 @@ function FormPage() {
 
       {/* Pagination */}
       {(tab === "question" || (isQuiz && tab === "solution")) && (formstate.totalpage ?? 0) > 1 ? (
-        <div className="sticky bottom-0 w-full h-fit py-2.5 sm:py-3 px-2 flex justify-center items-center bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 z-30 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.06)]">
+        <div className="sticky bottom-0 w-full h-fit py-2.5 sm:py-3 px-2 flex justify-center items-center bg-white/90 dark:bg-gray-950/90 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 z-30 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.06)]">
           <Pagination page={page} setPage={handlePage} totalPage={formstate.totalpage} />
         </div>
       ) : (

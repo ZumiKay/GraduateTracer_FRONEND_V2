@@ -1,4 +1,11 @@
 /* RespondentForm Styling */
+/* Dark mode: dark page, lighter cards, light text; the owner's accent color stays */
+.dark body {
+  --form-bg: var(--color-gray-950);
+  --form-navbar: var(--color-gray-800);
+  --form-text: var(--color-gray-100);
+}
+
 .respondent-form {
   background-color: var(--form-bg, #ffffff);
   color: var(--form-text, #000000);
@@ -526,4 +533,54 @@
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/* ---------- Dark mode: fixed light colors above ---------- */
+.dark .choice-option {
+  background-color: var(--color-gray-900);
+  border-color: var(--color-gray-700);
+}
+
+.dark .choice-option:hover {
+  background-color: var(--color-gray-700);
+  border-color: var(--color-gray-600);
+}
+
+.dark .choice-option.selected {
+  border-color: #60a5fa;
+  background-color: rgba(59, 130, 246, 0.15);
+}
+
+.dark .choice-option-text,
+.dark .choice-option.selected .choice-option-text {
+  color: var(--color-gray-100);
+}
+
+.dark .success-score-card {
+  background: rgba(22, 101, 52, 0.2);
+  border-color: #166534;
+}
+
+.dark .success-score-label,
+.dark .success-score-percentage,
+.dark .success-score-fraction {
+  color: #86efac;
+}
+
+.dark .success-score-ring-bg {
+  color: rgba(22, 101, 52, 0.5);
+}
+
+.dark .success-score-extra {
+  color: #7dd3fc;
+}
+
+.dark .success-score-disclaimer {
+  color: var(--color-gray-400);
+}
+
+.dark .success-score-message-box {
+  background-color: rgba(146, 64, 14, 0.2);
+  border-color: #92400e;
+  color: #fcd34d;
 }
