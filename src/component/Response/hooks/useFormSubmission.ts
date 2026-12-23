@@ -6,14 +6,13 @@ import ApiRequest, {
 import { ErrorToast } from "../../Modal/AlertModal";
 import { FormResponse } from "./useFormResponses";
 import { ContentType, FormTypeEnum } from "../../../types/Form.types";
+import { collectAnswers, findMissingRequired } from "../utils/submissionValidation";
 import {
   RespondentInfoType,
   SaveProgressType,
   SubmittionProcessionReturnType,
 } from "../Response.type";
 import { deleteFormLocalStorage } from "../../../helperFunc";
-
-type QuestionType = ContentType<unknown>;
 
 /**
  * Converts seconds to a human-readable duration string (e.g., "1d 2h 30mn")
@@ -23,16 +22,12 @@ interface UseFormSubmissionProps {
   formId?: string;
   formType?: FormTypeEnum;
   progressStorageKey: string | null;
-  questions: QuestionType[];
+  questions: ContentType[];
   responses: FormResponse[];
   checkIfQuestionShouldShow: (
-    question: QuestionType,
+    question: ContentType,
     responses: FormResponse[],
   ) => boolean;
-  validateForm: (
-    questions: QuestionType[],
-    responses: FormResponse[],
-  ) => string | null;
   respondentInfo: RespondentInfoType;
   clearProgressState: () => void;
 }
@@ -43,7 +38,6 @@ export const useFormSubmission = ({
   questions,
   responses,
   checkIfQuestionShouldShow,
-  validateForm,
   respondentInfo,
   clearProgressState,
 }: UseFormSubmissionProps) => {
@@ -63,79 +57,39 @@ export const useFormSubmission = ({
       return;
     }
 
-    // Load progress from storage
-    const savedData = localStorage.getItem(progressStorageKey);
-    const prevQuestion = savedData
-      ? (JSON.parse(savedData) as SaveProgressType)
-      : undefined;
-
-    let ToSubmitQuestion: FormResponse[] = [];
-
-    if (
-      prevQuestion &&
-      prevQuestion.responses &&
-      prevQuestion.responses.length > 0
-    ) {
-      ToSubmitQuestion = prevQuestion.responses;
-    } else {
-      ToSubmitQuestion = responses;
+    // Progress saved on this device. Unreadable data only loses the saved
+    // copy, the answers on screen are still sent.
+    let savedProgress: SaveProgressType | undefined;
+    try {
+      const savedData = localStorage.getItem(progressStorageKey);
+      if (savedData) savedProgress = JSON.parse(savedData) as SaveProgressType;
+    } catch (error) {
+      console.error("Failed to read saved progress:", error);
     }
 
-    // Ensure all question is valid
-    const allVisibleQuestions = questions.filter((question) => {
-      if (!question._id) {
-        console.error("Question found without ID during submission:", question);
-        return false;
-      }
+    const answers = collectAnswers(
+      savedProgress?.responses ?? [],
+      responses,
+      questions,
+      checkIfQuestionShouldShow,
+    );
 
-      try {
-        return checkIfQuestionShouldShow(question, responses);
-      } catch (error) {
-        console.error(
-          "Error checking question visibility during submission:",
-          error,
-          question,
-        );
-        return false;
-      }
-    });
-
-    // Final Validation Question
-    const validationError = validateForm(questions, ToSubmitQuestion);
+    // Required questions on other pages are checked by the server
+    const validationError =
+      findMissingRequired(
+        questions.filter((q) => q._id && checkIfQuestionShouldShow(q, answers)),
+        answers,
+      ) ??
+      (answers.length === 0 ? "Please answer at least one question before submitting" : null);
 
     if (validationError) {
       setError(validationError);
       return;
     }
 
-    const visibleQuestionIds = new Set(allVisibleQuestions.map((q) => q._id));
-
-    // Check for required conditioned question
-    const filteredResponses = responses.filter((r) => {
-      const isVisible = visibleQuestionIds.has(r.question);
-      const hasValue =
-        r.response !== null && r.response !== undefined && r.response !== "";
-
-      if (Array.isArray(r.response)) {
-        return isVisible;
-      }
-
-      return isVisible && hasValue;
-    });
-
-    if (
-      filteredResponses.length === 0 &&
-      allVisibleQuestions.some((q) => q.require)
-    ) {
-      setError(
-        "Please fill out at least the required fields before submitting",
-      );
-      return;
-    }
-
     //Time completion tracking
-    const startedAt = prevQuestion?.startedAt
-      ? new Date(prevQuestion.startedAt).getTime()
+    const startedAt = savedProgress?.startedAt
+      ? new Date(savedProgress.startedAt).getTime()
       : undefined;
     const completionTimeSeconds = startedAt
       ? Math.max(0, Math.round((Date.now() - startedAt) / 1000))
@@ -150,7 +104,7 @@ export const useFormSubmission = ({
         method: "POST",
         cookie: true,
         data: {
-          responseSet: ToSubmitQuestion,
+          responseSet: answers,
           respondentEmail: respondentInfo?.respondentEmail,
           respondentName: respondentInfo?.respondentName,
           completionTime: completionTimeSeconds,
@@ -185,7 +139,6 @@ export const useFormSubmission = ({
     responses,
     questions,
     checkIfQuestionShouldShow,
-    validateForm,
     respondentInfo,
     clearProgressState,
   ]);

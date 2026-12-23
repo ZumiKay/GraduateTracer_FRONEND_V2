@@ -30,6 +30,7 @@ import { RootState } from "../../../redux/store";
 import { ErrorToast } from "../../Modal/AlertModal";
 import { convertDateValueToString } from "../../../helperFunc";
 import { ContentAnswerType } from "../../Response/Response.type";
+import { SplitScoreInfo } from "../../../utils/splitScore";
 
 /* -------------------------------- Utilities ------------------------------- */
 interface SolutionInputProps {
@@ -41,6 +42,10 @@ interface SolutionInputProps {
   isChildHasScore?: boolean;
   childSiblingScore?: number;
   parentUseChildSum?: boolean;
+  /** This question is a child of a parent with shared score */
+  parentUseSharedScore?: boolean;
+  /** Default scoring: what this question's own answer is worth next to its follow-ups */
+  splitScore?: SplitScoreInfo;
 }
 
 type LocalAnswerType = ContentAnswerType | DateValue | RangeType<DateValue>;
@@ -413,6 +418,8 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
   isChildHasScore,
   childSiblingScore,
   parentUseChildSum,
+  parentUseSharedScore,
+  splitScore,
 }) => {
   const isDark = useSelector((root: RootState) => root.globalindex.darkmode);
 
@@ -480,16 +487,44 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
     [content.answer, onUpdateContent],
   );
 
+  // Bonus, distributed and shared score are different ways of scoring the
+  // children, so switching one on switches the others off
   const handleSetBonusScore = useCallback(
     (val: boolean) => {
-      onUpdateContent({ isBonusScore: val });
+      onUpdateContent(
+        val
+          ? { isBonusScore: true, useSharedScore: false, isStrictSharedScore: false }
+          : { isBonusScore: false },
+      );
     },
     [onUpdateContent],
   );
 
   const handleChangeChildScoreSumMode = useCallback(
     (val: boolean) => {
-      onUpdateContent({ useChildScoreSum: val });
+      onUpdateContent(
+        val
+          ? { useChildScoreSum: true, useSharedScore: false, isStrictSharedScore: false }
+          : { useChildScoreSum: false },
+      );
+    },
+    [onUpdateContent],
+  );
+
+  const handleChangeSharedScore = useCallback(
+    (val: boolean) => {
+      onUpdateContent(
+        val
+          ? { useSharedScore: true, useChildScoreSum: false }
+          : { useSharedScore: false, isStrictSharedScore: false },
+      );
+    },
+    [onUpdateContent],
+  );
+
+  const handleChangeStrictSharedScore = useCallback(
+    (val: boolean) => {
+      onUpdateContent({ isStrictSharedScore: val });
     },
     [onUpdateContent],
   );
@@ -785,6 +820,9 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
     handleAnswerChange,
   ]);
 
+  const hasChildren = !!content.conditional && content.conditional.length > 0;
+  const isSharedScoreMode = !!content.useSharedScore && !content.isBonusScore;
+  const isSharedScoreAvailable = hasChildren && !content.isBonusScore;
   const isDistributedScoreAvailable =
     content.type === QuestionType.CheckBox ||
     content.type === QuestionType.MultipleSelection;
@@ -836,7 +874,8 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
               type="number"
               label="Score"
               placeholder="Enter score points"
-              value={scoreInputValue}
+              value={parentUseSharedScore ? (parentScore ?? 0) : scoreInputValue}
+              isDisabled={parentUseSharedScore}
               onFocus={handleScoreFocus}
               onValueChange={handleScoreChange}
               onBlur={handleScoreBlur}
@@ -863,11 +902,36 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
               )}
 
             {!parentUseChildSum &&
+              !parentUseSharedScore &&
               isConditionalQuestion &&
               parentScore !== undefined &&
               !isBonusScore && (
                 <p className="text-xs text-gray-500">Max: {parentScore} pts</p>
               )}
+
+            {parentUseSharedScore && (
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Shares the parent question's score ({parentScore ?? 0} pts). Change it on the
+                parent.
+              </p>
+            )}
+
+            {splitScore && (
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                This question&apos;s own answer is worth{" "}
+                {splitScore.ownMin === splitScore.ownMax
+                  ? splitScore.ownMin
+                  : `${splitScore.ownMin} to ${splitScore.ownMax}`}{" "}
+                of {content.score} pts, depending on the follow-ups shown. It must be fully
+                correct to earn them. If no follow-up is shown, it is worth all {content.score}.
+              </p>
+            )}
+            {splitScore?.isOverBudget && (
+              <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                Follow-ups shown together add up to more than {content.score} pts. The score for
+                this question stops at {content.score}.
+              </p>
+            )}
 
             {warningMessage && (
               <p className="text-xs font-bold text-red-400">{warningMessage}</p>
@@ -966,6 +1030,64 @@ const SolutionInput: React.FC<SolutionInputProps> = ({
                 />
               </Tooltip>
             </div>
+
+            {/* Shared score toggle */}
+            <div
+              className={`flex items-center justify-between gap-3 px-4 py-3 ${
+                !isSharedScoreAvailable ? "opacity-40 cursor-not-allowed" : ""
+              }`}
+            >
+              <div className="flex flex-col">
+                <span className="text-sm font-medium">Shared Score</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">
+                  A correct follow-up question gives full marks to both, counted once
+                </span>
+                {isSharedScoreMode && !hasAnswerValue(localAnswer as ContentAnswerType) && (
+                  <span className="text-xs text-blue-600 dark:text-blue-400 mt-0.5">
+                    No answer key: this question only picks the follow-up, which decides the
+                    score
+                  </span>
+                )}
+              </div>
+              <Tooltip
+                delay={0}
+                content={
+                  !hasChildren
+                    ? "Add conditional children to this question first"
+                    : content.isBonusScore
+                      ? "Not available for a bonus score question"
+                      : "Children are worth this question's score. The follow-up answer decides the score of both, and the total counts it once."
+                }
+              >
+                <Switch
+                  size="sm"
+                  aria-label="Shared score"
+                  isSelected={isSharedScoreMode}
+                  onValueChange={handleChangeSharedScore}
+                  isDisabled={!isSharedScoreAvailable}
+                />
+              </Tooltip>
+            </div>
+
+            {/* Strict shared score toggle */}
+            {isSharedScoreMode && (
+              <div className="flex items-center justify-between gap-3 px-4 py-3 pl-8">
+                <div className="flex flex-col">
+                  <span className="text-sm font-medium">Strict</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">
+                    {hasAnswerValue(localAnswer as ContentAnswerType)
+                      ? "A wrong answer to this question gives 0, even if the follow-up is correct"
+                      : "Not used without an answer key: every choice is accepted"}
+                  </span>
+                </div>
+                <Switch
+                  size="sm"
+                  aria-label="Strict shared score"
+                  isSelected={!!content.isStrictSharedScore}
+                  onValueChange={handleChangeStrictSharedScore}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>

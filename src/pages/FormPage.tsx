@@ -3,10 +3,7 @@ import { EyeIcon } from "@heroicons/react/24/outline";
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  FormDataType,
-  FormTypeEnum,
-} from "../types/Form.types";
+import { FormDataType, FormTypeEnum } from "../types/Form.types";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../redux/store";
 import {
@@ -35,9 +32,13 @@ import useFormCollaboration from "../hooks/useFormCollaboration";
 import CollaboratorPresence from "../component/Collaboration/CollaboratorPresence";
 import { useUserSession } from "../hooks/useUserSession";
 import OverviewContainer from "../component/FormComponent/Overview/component";
+import {
+  useConfirmDiscardChanges,
+  useHasUnsavedChanges,
+  useWarnBeforeUnload,
+} from "../hooks/useUnsavedChanges";
 
 export type alltabs = "question" | "solution" | "preview" | "response" | "analytics" | "setting";
-
 
 interface ApiError extends Error {
   status?: number;
@@ -83,6 +84,11 @@ function FormPage() {
   useFormCollaboration(formstate._id);
 
   const isUnSavedQuestion = useMemo(() => allquestion.some((i) => !i._id), [allquestion]);
+
+  // Manual-save mode: warn before unsaved question edits are thrown away
+  const hasUnsavedChanges = useHasUnsavedChanges();
+  const confirmDiscardChanges = useConfirmDiscardChanges();
+  useWarnBeforeUnload(hasUnsavedChanges);
 
   //Initiallize Page
   useEffect(() => {
@@ -250,9 +256,15 @@ function FormPage() {
         return;
       }
 
+      // Opening another tab reloads the questions from the server
+      if (tab === "question" || tab === "solution") {
+        confirmDiscardChanges(proceedFunc);
+        return;
+      }
+
       proceedFunc();
     },
-    [tab, availableTabs, isSettingUnsaved, dispatch, setParams],
+    [tab, availableTabs, isSettingUnsaved, dispatch, setParams, confirmDiscardChanges],
   );
 
   // Only once this form has loaded: before that formstate holds the default
@@ -406,6 +418,11 @@ function FormPage() {
   const handlePage = useCallback(
     (val: number) => {
       // Check for unsaved questions before navigating
+      if (hasUnsavedChanges) {
+        dispatch(setpage(page));
+        confirmDiscardChanges(() => handlePageChange(val));
+        return;
+      }
 
       if (isUnSavedQuestion) {
         //Block page
@@ -436,7 +453,7 @@ function FormPage() {
 
       handlePageChange(val);
     },
-    [isUnSavedQuestion, handlePageChange, dispatch, page],
+    [hasUnsavedChanges, confirmDiscardChanges, isUnSavedQuestion, handlePageChange, dispatch, page],
   );
 
   const selectedKey = useMemo(() => searchParam.get("tab") ?? "question", [searchParam]);
@@ -532,7 +549,20 @@ function FormPage() {
 
           onSelectionChange={(val) => handleTabs(val as alltabs)}
         >
-          <Tab key={"question"} title="Question">
+          <Tab
+            key={"question"}
+            title={
+              <div className="flex items-center gap-1 sm:gap-1.5">
+                <span>Question</span>
+                {hasUnsavedChanges && tab === "question" && (
+                  <span
+                    className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-orange-400 inline-block"
+                    aria-label="Unsaved changes"
+                  />
+                )}
+              </div>
+            }
+          >
             <AnimatePresence mode="wait" custom={swipeDirection}>
               <motion.div
                 key="question-tab"
@@ -549,7 +579,20 @@ function FormPage() {
             </AnimatePresence>
           </Tab>
           {isQuiz && (
-            <Tab key={"solution"} title="Solution">
+            <Tab
+              key={"solution"}
+              title={
+                <div className="flex items-center gap-1 sm:gap-1.5">
+                  <span>Solution</span>
+                  {hasUnsavedChanges && tab === "solution" && (
+                    <span
+                      className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-orange-400 inline-block"
+                      aria-label="Unsaved changes"
+                    />
+                  )}
+                </div>
+              }
+            >
               <AnimatePresence mode="wait" custom={swipeDirection}>
                 <motion.div
                   key="solution-tab"

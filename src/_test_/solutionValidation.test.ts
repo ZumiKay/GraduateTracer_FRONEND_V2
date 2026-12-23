@@ -89,3 +89,49 @@ describe("applySolutionEdit", () => {
     expect(result[0].validationIssues).toEqual([{ type: "warning", message: "w" }]);
   });
 });
+
+describe("applySolutionEdit with shared score", () => {
+  const parent = q({ _id: "p", qIdx: 0, score: 10, conditional: [{ contentId: "c" } as never] });
+  const child = q({ _id: "c", qIdx: 1, score: 4, parentcontent: { qId: "p", optIdx: 0 } });
+  const other = q({ _id: "o", qIdx: 2, score: 4 });
+
+  it("gives children the parent's score when shared score is switched on", () => {
+    const result = applySolutionEdit([parent, child, other], 0, {
+      useSharedScore: true,
+      useChildScoreSum: false,
+    });
+    expect(result[1].score).toBe(10);
+    expect(result[2].score).toBe(4);
+  });
+
+  it("children follow the parent's score instead of resetting to 0", () => {
+    const shared = { ...parent, useSharedScore: true };
+    const result = applySolutionEdit([shared, { ...child, score: 10 }, other], 0, { score: 6 });
+    expect(result[1].score).toBe(6);
+  });
+
+  it("leaves children alone when shared score is switched off", () => {
+    const shared = { ...parent, useSharedScore: true };
+    const result = applySolutionEdit([shared, { ...child, score: 10 }], 0, {
+      useSharedScore: false,
+      isStrictSharedScore: false,
+    });
+    expect(result[1].score).toBe(10);
+  });
+
+  it("does not apply to a bonus parent", () => {
+    const bonus = { ...parent, useSharedScore: true, isBonusScore: true };
+    const result = applySolutionEdit([bonus, child], 0, { score: 6 });
+    expect(result[1].score).toBe(0);
+  });
+});
+
+describe("getLiveSolutionWarnings for a shared-score topic picker", () => {
+  it("doesn't ask for an answer key, but still asks for a score", () => {
+    const picker = q({ score: 5, useSharedScore: true });
+    expect(getLiveSolutionWarnings(picker)).toEqual([]);
+    expect(getLiveSolutionWarnings({ ...picker, score: 0 })).toEqual([
+      { type: "warning", message: "Missing score" },
+    ]);
+  });
+});

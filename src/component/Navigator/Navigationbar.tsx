@@ -12,11 +12,7 @@ import {
 import Logo from "../../assets/Logo.svg";
 import ProfileIcon from "./Profile";
 import { DownArrow } from "../svg/GeneralIcon";
-import {
-  ArrowRightOnRectangleIcon,
-  BellIcon,
-  Cog6ToothIcon,
-} from "@heroicons/react/24/outline";
+import { BellIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { useDispatch, useSelector } from "react-redux";
 import OpenModal from "../../redux/openmodal";
 import { RootState } from "../../redux/store";
@@ -38,6 +34,8 @@ import {
 import NotificationSystem from "../Notification/NotificationSystem";
 import useImprovedAutoSave from "../../hooks/useImprovedAutoSave";
 import { DefaultFormState } from "../../types/Form.types";
+import { useConfirmDiscardChanges, useHasUnsavedChanges } from "../../hooks/useUnsavedChanges";
+import { ArrowRightStartOnRectangleIcon } from "@heroicons/react/24/solid";
 
 const ProfileIconContainer = React.memo(ProfileIcon);
 
@@ -97,7 +95,7 @@ export default function Navigationbar() {
   );
   const shouldShowSaveButton = useMemo(
     () => canSaveTabs && !formData.fetchloading && isAutosaveDisabled && !isDashboard,
-    [canSaveTabs, formData.fetchloading, isAutosaveDisabled, currentTab, isDashboard],
+    [canSaveTabs, formData.fetchloading, isAutosaveDisabled, isDashboard],
   );
 
   const saveButtonState = useMemo(() => {
@@ -159,6 +157,16 @@ export default function Navigationbar() {
     }
   }, [autoSaveStatus, isOnline, offlineQueueSize]);
 
+  // Manual-save mode: say so when there are edits the user hasn't saved yet
+  const hasUnsavedChanges = useHasUnsavedChanges();
+  const confirmDiscardChanges = useConfirmDiscardChanges();
+  const showUnsavedText =
+    shouldShowSaveButton &&
+    hasUnsavedChanges &&
+    isOnline &&
+    autoSaveStatus.status !== "saving" &&
+    autoSaveStatus.status !== "error";
+
   const autoSaveStatusColor = useMemo(() => {
     if (autoSaveStatus.status === "error") return "text-red-500";
     if (autoSaveStatus.status === "saving") return "text-blue-500";
@@ -210,14 +218,16 @@ export default function Navigationbar() {
     setformHasChange(isChange || scoreChanged);
   }, [allquestion, prevAllQuestion]);
 
-  const handleSignout = useCallback(async () => {
+  const handleSignout = useCallback(() => {
     setIsProfileOpen(false);
-    setloading(true);
-    const issignout = await AsyncLoggout();
-    setloading(false);
-    if (!issignout) return;
-    window.location.reload();
-  }, []);
+    confirmDiscardChanges(async () => {
+      setloading(true);
+      const issignout = await AsyncLoggout();
+      setloading(false);
+      if (!issignout) return;
+      window.location.reload();
+    });
+  }, [confirmDiscardChanges]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter") {
@@ -261,7 +271,7 @@ export default function Navigationbar() {
     applyTitleChange(newTitle);
   }, [applyTitleChange]);
 
-  const handleTitleInput = useCallback((e: React.FormEvent<HTMLDivElement>) => {
+  const handleTitleInput = useCallback((e: SyntheticEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
     const text = el.textContent || "";
     if (text.length > 50) {
@@ -326,14 +336,16 @@ export default function Navigationbar() {
   }, [dispatch]);
 
   const handleToHome = useCallback(() => {
-    navigate("/dashboard");
-    dispatch(setformstate(DefaultFormState));
-    dispatch(setallquestion([]));
-    dispatch(setprevallquestion([]));
-    dispatch(setpage(1));
-    dispatch(setreloaddata(false));
-    dispatch(setfetchloading(false));
-  }, [dispatch, navigate]);
+    confirmDiscardChanges(() => {
+      navigate("/dashboard");
+      dispatch(setformstate(DefaultFormState));
+      dispatch(setallquestion([]));
+      dispatch(setprevallquestion([]));
+      dispatch(setpage(1));
+      dispatch(setreloaddata(false));
+      dispatch(setfetchloading(false));
+    });
+  }, [dispatch, navigate, confirmDiscardChanges]);
 
   const isAuthenticated = userSession?.user?._id;
 
@@ -382,12 +394,18 @@ export default function Navigationbar() {
         <div className="flex lg:hidden items-center justify-center px-1 sm:px-2 flex-shrink-0">
           {shouldShowSaveButton ? (
             <div className="flex items-center gap-1.5 sm:gap-2">
-              {autoSaveStatusText && (
-                <span
-                  className={`text-[10px] sm:text-xs font-medium truncate max-w-[85px] sm:max-w-[130px] ${autoSaveStatusColor}`}
-                >
-                  {autoSaveStatusText}
+              {showUnsavedText ? (
+                <span className="text-[10px] sm:text-xs font-medium truncate max-w-[85px] sm:max-w-[130px] text-amber-600 dark:text-amber-400">
+                  Unsaved changes
                 </span>
+              ) : (
+                autoSaveStatusText && (
+                  <span
+                    className={`text-[10px] sm:text-xs font-medium truncate max-w-[85px] sm:max-w-[130px] ${autoSaveStatusColor}`}
+                  >
+                    {autoSaveStatusText}
+                  </span>
+                )
               )}
             </div>
           ) : !isSettingTab && !formData.fetchloading && !isAutosaveDisabled ? (
@@ -420,10 +438,16 @@ export default function Navigationbar() {
               >
                 {saveButtonState.text}
               </Button>
-              {autoSaveStatusText && (
-                <span className={`hidden sm:block text-xs ${autoSaveStatusColor}`}>
-                  {autoSaveStatusText}
+              {showUnsavedText ? (
+                <span className="hidden sm:block text-xs text-amber-600 dark:text-amber-400">
+                  Unsaved changes
                 </span>
+              ) : (
+                autoSaveStatusText && (
+                  <span className={`hidden sm:block text-xs ${autoSaveStatusColor}`}>
+                    {autoSaveStatusText}
+                  </span>
+                )
               )}
             </div>
           )}
@@ -533,7 +557,12 @@ export default function Navigationbar() {
                       }
                       endContent={
                         unreadNotificationCount > 0 ? (
-                          <Chip size="sm" color="danger" variant="solid" className="h-5 min-w-5 px-1 text-[11px] font-bold">
+                          <Chip
+                            size="sm"
+                            color="danger"
+                            variant="solid"
+                            className="h-5 min-w-5 px-1 text-[11px] font-bold"
+                          >
                             {unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}
                           </Chip>
                         ) : null
@@ -564,7 +593,7 @@ export default function Navigationbar() {
                       className="text-red-600 dark:text-red-400 data-[hover=true]:bg-red-50 dark:data-[hover=true]:bg-red-900/20"
                       startContent={
                         <span className="grid h-8 w-8 shrink-0 place-content-center rounded-lg bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-400">
-                          <ArrowRightOnRectangleIcon className="w-[18px] h-[18px]" />
+                          <ArrowRightStartOnRectangleIcon className="w-[18px] h-[18px]" />
                         </span>
                       }
                     >

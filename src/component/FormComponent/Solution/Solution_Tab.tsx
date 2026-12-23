@@ -112,6 +112,8 @@ const SolutionTab = memo(({ isLoading }: SolutionTabProps) => {
     isChildHasScoreMap,
     childSiblingScoreMap,
     parentUseChildSumMap,
+    parentUseSharedScoreMap,
+    splitScoreMap,
   } = useSolutionScoreMaps(allQuestions);
 
   const conditionalCount = useMemo(
@@ -248,6 +250,8 @@ const SolutionTab = memo(({ isLoading }: SolutionTabProps) => {
                   isChildHasScore={isChildHasScoreMap.get(selfKey)}
                   childSiblingScore={childSiblingScoreMap.get(selfKey)}
                   parentUseChildSum={parentUseChildSumMap.get(selfKey)}
+                  parentUseSharedScore={parentUseSharedScoreMap.get(selfKey)}
+                  splitScore={splitScoreMap.get(selfKey)}
                   parentScore={
                     question.parentcontent?.qId
                       ? parentScoreMap.get(question.parentcontent.qId)

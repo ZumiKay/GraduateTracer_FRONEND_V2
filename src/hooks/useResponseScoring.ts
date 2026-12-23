@@ -77,17 +77,9 @@ export const useResponseScoring = ({
               resp.question._id === questionId ? { ...resp, score } : resp,
             );
 
-            const newTotalScore =
-              updatedResponseSet?.reduce(
-                (sum, resp) => sum + (resp.score || 0),
-                0,
-              ) || 0;
-
-            return {
-              ...old,
-              responseset: updatedResponseSet,
-              totalScore: newTotalScore,
-            };
+            // The total comes from the server: follow-ups share their parent's
+            // points, so adding up the scores here would be wrong
+            return { ...old, responseset: updatedResponseSet };
           },
         );
       }
@@ -193,17 +185,7 @@ export const useResponseScoring = ({
             return newScore !== undefined ? { ...resp, score: newScore } : resp;
           });
 
-          const newTotalScore =
-            updatedResponseSet?.reduce(
-              (sum, resp) => sum + ((resp.score as number) || 0),
-              0,
-            ) || 0;
-
-          return {
-            ...old,
-            responseset: updatedResponseSet,
-            totalScore: newTotalScore,
-          };
+          return { ...old, responseset: updatedResponseSet };
         },
       );
 

@@ -746,10 +746,10 @@ const ResponseItem = React.memo<ResponseItemProps>(
                 {!canScore ? (
                   <div className=" bg-purple-100 dark:bg-purple-900/30 rounded-2xl px-4 py-3 sm:px-6 sm:py-5 text-center border-2 border-purple-300 dark:border-purple-700 shadow-lg hover:shadow-xl transition-all duration-200">
                     <div className="text-3xl sm:text-4xl font-extrabold text-purple-600">
-                      {resp.score || 0}
+                      {resp.splitScore ?? resp.score ?? 0}
                     </div>
                     <div className="text-base text-purple-700 dark:text-purple-300 font-bold mt-1">
-                      / {question?.score || 0}
+                      / {resp.splitMaxScore ?? (question?.score || 0)}
                     </div>
                     <div className="text-xs text-purple-600 uppercase tracking-widest mt-2 font-semibold">
                       Points
@@ -769,6 +769,12 @@ const ResponseItem = React.memo<ResponseItemProps>(
           !isResponseEmpty(resp.response, resp.question.type) ? (
             <div className="mt-5 pt-4 sm:mt-8 sm:pt-6 border-t-2 border-dashed border-gray-300 dark:border-gray-600">
               <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-3 sm:p-6 shadow-inner">
+                {resp.splitMaxScore !== undefined && (
+                  <p className="mb-3 text-sm text-gray-600 dark:text-gray-300">
+                    Counts for {resp.splitScore ?? 0} of {resp.splitMaxScore} pts in the total. The
+                    follow-up questions hold the other points.
+                  </p>
+                )}
                 <ScoreModeInput
                   maxScore={question?.score || 0}
                   initialScore={resp.score || 0}

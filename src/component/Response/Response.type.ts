@@ -53,6 +53,9 @@ export interface ResponseSetType {
   question: ContentType;
   response: ResponseValueType;
   score?: number;
+  /** Parent of follow-ups: what score counts for, and out of how much, after the split */
+  splitScore?: number;
+  splitMaxScore?: number;
   comment?: string;
   isManuallyScored?: boolean;
   scoringMethod?: ScoringMethod;

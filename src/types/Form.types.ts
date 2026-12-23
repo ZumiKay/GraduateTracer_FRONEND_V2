@@ -195,6 +195,10 @@ export interface ContentType<t = unknown> {
   isChildVisibility?: boolean;
   isBonusScore?: boolean;
   useChildScoreSum?: boolean;
+  /** Parent and its conditional children share one score */
+  useSharedScore?: boolean;
+  /** With useSharedScore: a wrong parent answer means 0 for the whole question */
+  isStrictSharedScore?: boolean;
   //Helper Field
   isFilled?: boolean;
   children?: Array<ContentType>;
@@ -249,6 +253,9 @@ interface ResponseSetType {
     | Date
     | AnswerKeyPairValueType;
   score?: number;
+  /** Parent of follow-ups: what score counts for, and out of how much, after the split */
+  splitScore?: number;
+  splitMaxScore?: number;
   isManuallyScored?: boolean;
   question: ContentType;
 }

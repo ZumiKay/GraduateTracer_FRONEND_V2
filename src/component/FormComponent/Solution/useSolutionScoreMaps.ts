@@ -1,21 +1,23 @@
 import { useMemo } from "react";
 import { ContentType } from "../../../types/Form.types";
+import { getSplitScoreInfo, SplitScoreInfo } from "../../../utils/splitScore";
 
 export interface ScoreMaps {
-  /** Own score of each question, keyed by _id */
   parentScoreMap: Map<string, number>;
-  /** Whether a parent question has at least one child with a score */
   isChildHasScoreMap: Map<string | number, boolean>;
+
   /** Sum of other siblings' scores for each child inside a useChildScoreSum parent */
   childSiblingScoreMap: Map<string | number, number>;
   /** Whether a child question lives under a useChildScoreSum parent */
   parentUseChildSumMap: Map<string | number, boolean>;
+  /** Whether a child question lives under a parent with shared score */
+  parentUseSharedScoreMap: Map<string | number, boolean>;
+
+  splitScoreMap: Map<string | number, SplitScoreInfo>;
 }
 
 /**
  * Derives all score-related lookup maps from the flat question list.
- * Extracted from Solution_Tab to keep the component lean and to allow
- * independent unit-testing of the mapping logic.
  */
 export function useSolutionScoreMaps(allQuestions: ContentType[]): ScoreMaps {
   return useMemo(() => {
@@ -23,6 +25,8 @@ export function useSolutionScoreMaps(allQuestions: ContentType[]): ScoreMaps {
     const isChildHasScoreMap = new Map<string | number, boolean>();
     const childSiblingScoreMap = new Map<string | number, number>();
     const parentUseChildSumMap = new Map<string | number, boolean>();
+    const parentUseSharedScoreMap = new Map<string | number, boolean>();
+    const splitScoreMap = new Map<string | number, SplitScoreInfo>();
 
     // Build fast look-up indexes
     const contentById = new Map<string, ContentType>();
@@ -39,10 +43,7 @@ export function useSolutionScoreMaps(allQuestions: ContentType[]): ScoreMaps {
     const qualifiesForScore = (t?: ContentType): boolean =>
       !!t && !t.isBonusScore && t.score !== undefined && t.score > 0;
 
-    const findQuestion = (
-      contentId?: string,
-      contentIdx?: number,
-    ): ContentType | undefined =>
+    const findQuestion = (contentId?: string, contentIdx?: number): ContentType | undefined =>
       (contentId ? contentById.get(contentId) : undefined) ??
       (contentIdx !== undefined ? contentByIdx.get(contentIdx) : undefined);
 
@@ -56,6 +57,19 @@ export function useSolutionScoreMaps(allQuestions: ContentType[]): ScoreMaps {
         qualifiesForScore(findQuestion(con.contentId, con.contentIdx)),
       );
       isChildHasScoreMap.set(key, hasScore);
+
+      const splitScore = getSplitScoreInfo(
+        question,
+        (contentId, contentIdx) => findQuestion(contentId, contentIdx)?.score ?? 0,
+      );
+      if (splitScore) splitScoreMap.set(key, splitScore);
+
+      if (question.useSharedScore && !question.isBonusScore) {
+        for (const con of question.conditional) {
+          const child = findQuestion(con.contentId, con.contentIdx);
+          if (child) parentUseSharedScoreMap.set(child._id ?? child.qIdx, true);
+        }
+      }
 
       if (!question.useChildScoreSum) continue;
 
@@ -85,6 +99,13 @@ export function useSolutionScoreMaps(allQuestions: ContentType[]): ScoreMaps {
       }
     }
 
-    return { parentScoreMap, isChildHasScoreMap, childSiblingScoreMap, parentUseChildSumMap };
+    return {
+      parentScoreMap,
+      isChildHasScoreMap,
+      childSiblingScoreMap,
+      parentUseChildSumMap,
+      parentUseSharedScoreMap,
+      splitScoreMap,
+    };
   }, [allQuestions]);
 }

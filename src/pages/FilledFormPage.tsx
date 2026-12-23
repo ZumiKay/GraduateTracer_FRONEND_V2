@@ -857,7 +857,8 @@ const ResponseDisplayCard: React.FC<ResponseDisplayCardProps> = React.memo(
                       startContent={<FiAward className="w-4 h-4" />}
                       className="font-medium"
                     >
-                      {responseSet.score}/{responseSet.question?.score || 0} pts
+                      {responseSet.splitScore ?? responseSet.score}/
+                      {responseSet.splitMaxScore ?? (responseSet.question?.score || 0)} pts
                     </Chip>
                     {isCorrectAnswer !== null && (
                       <Chip
@@ -918,7 +919,7 @@ const ResponseDisplayCard: React.FC<ResponseDisplayCardProps> = React.memo(
                     </p>
                     {responseSet.question?.score !== undefined && (
                       <Chip size="sm" color="default" variant="flat">
-                        Worth: {responseSet.question.score} pts
+                        Worth: {responseSet.splitMaxScore ?? responseSet.question.score} pts
                       </Chip>
                     )}
                   </div>

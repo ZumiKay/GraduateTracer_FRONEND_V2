@@ -106,8 +106,7 @@ const RespondentForm: React.FC<RespondentFormProps> = memo(
         progressStorageKey,
         questions,
         responses,
-        checkIfQuestionShouldShow: checkIfQuestionShouldShow as never,
-        validateForm: formState as never,
+        checkIfQuestionShouldShow,
         respondentInfo: formSessionInfo,
         clearProgressState,
       });
@@ -141,6 +140,10 @@ const RespondentForm: React.FC<RespondentFormProps> = memo(
 
     // Load progress from storage on mount
     useEffect(() => {
+      const notProduction =
+        (globalThis as unknown as { process: { env: { NODE_ENV: string } } }).process?.env
+          ?.NODE_ENV !== "production";
+
       if (questions.length > 0 && formState?._id) {
         const questionsWithoutIds = questions.filter((q) => !q._id);
         if (questionsWithoutIds.length > 0 || !goToPage) {
@@ -155,7 +158,7 @@ const RespondentForm: React.FC<RespondentFormProps> = memo(
         const timer = setTimeout(() => {
           const loaded = loadProgressFromStorage(updateResponse, goToPage, data?.goToPage as never);
           //?use globalThis to avoid error in jest testing
-          if (loaded && (globalThis as any).process?.env?.NODE_ENV !== "production") {
+          if (loaded && notProduction) {
             console.log("Progress successfully restored from localStorage");
           } else {
             setProgressLoaded(true);
@@ -163,7 +166,7 @@ const RespondentForm: React.FC<RespondentFormProps> = memo(
         }, 50);
 
         return () => clearTimeout(timer);
-      } else if ((globalThis as any).process?.env?.NODE_ENV !== "production") {
+      } else if (notProduction) {
         console.log("Cannot initialize - missing questions or form ID:", {
           questionsLength: questions.length,
           formId: formState?._id,

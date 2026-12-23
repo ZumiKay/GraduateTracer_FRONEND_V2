@@ -1,10 +1,5 @@
-import {
-  AUTO_SCORABLE_TYPES,
-  ContentType,
-  QuestionValidationIssue,
-} from "../types/Form.types";
+import { AUTO_SCORABLE_TYPES, ContentType, QuestionValidationIssue } from "../types/Form.types";
 
-/** Whether an answer key actually holds a value (empty strings/arrays don't count) */
 export const hasAnswerKey = (question: ContentType): boolean => {
   const raw = question.answer;
   if (!raw || Array.isArray(raw) || typeof raw !== "object" || !("answer" in raw)) {
@@ -21,17 +16,14 @@ export const hasAnswerKey = (question: ContentType): boolean => {
 };
 
 /**
- * Warnings that only depend on the question itself, so they can be shown the
- * moment the score or answer changes. Same rule as the backend's solution
- * validation: auto-scorable questions need both a score and an answer key.
- */
-export const getLiveSolutionWarnings = (
-  question: ContentType,
-): QuestionValidationIssue[] => {
+ * Warnings that only depend on the question itself **/
+
+export const getLiveSolutionWarnings = (question: ContentType): QuestionValidationIssue[] => {
   if (!AUTO_SCORABLE_TYPES.has(question.type)) return [];
 
   const missingScore = !question.score || question.score <= 0;
-  const missingAnswer = !hasAnswerKey(question);
+  const isPickerQuestion = !!question.useSharedScore && !question.isBonusScore;
+  const missingAnswer = !hasAnswerKey(question) && !isPickerQuestion;
 
   if (missingScore && missingAnswer) {
     return [{ type: "warning", message: "Missing score and answer key" }];
@@ -41,11 +33,6 @@ export const getLiveSolutionWarnings = (
   return [];
 };
 
-/**
- * Issues to show for a question on the solution tab: the server's errors
- * (answer-format checks) plus warnings worked out from the current state.
- * The server's own warnings are dropped because they go stale after an edit.
- */
 export const getSolutionIssues = (question: ContentType): QuestionValidationIssue[] => [
   ...(question.validationIssues ?? []).filter((issue) => issue.type === "error"),
   ...getLiveSolutionWarnings(question),
@@ -64,6 +51,8 @@ export const isChildOf = (child: ContentType, parent: ContentType): boolean => {
  * - Changing a parent's score resets its (non-bonus) children's scores, since
  *   they are limited by it. This only happens on a real edit, never when data
  *   is reloaded.
+ * - With shared score on, children are always worth the parent's score: they
+ *   follow it when it changes and when shared score is switched on.
  * - Changing the answer clears the server's errors for that question: they
  *   were about the old answer, and the next validation brings fresh ones.
  */
@@ -77,6 +66,9 @@ export const applySolutionEdit = (
 
   const scoreChanged = "score" in changes && changes.score !== target.score;
   const answerChanged = "answer" in changes;
+  const updatedTarget = { ...target, ...changes };
+  const isShared = !!updatedTarget.useSharedScore && !updatedTarget.isBonusScore;
+  const sharedTurnedOn = isShared && !(target.useSharedScore && !target.isBonusScore);
 
   return questions.map((question, idx) => {
     if (idx === qIdx) {
@@ -87,6 +79,10 @@ export const applySolutionEdit = (
         );
       }
       return updated;
+    }
+
+    if ((scoreChanged || sharedTurnedOn) && isShared && isChildOf(question, target)) {
+      return { ...question, score: updatedTarget.score ?? 0 };
     }
 
     if (scoreChanged && !question.isBonusScore && question.score && isChildOf(question, target)) {

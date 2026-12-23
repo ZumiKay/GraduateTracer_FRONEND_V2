@@ -54,10 +54,6 @@ const createWrapper = () => {
 
 describe("useFormSubmission", () => {
   const mockCheckIfQuestionShouldShow = jest.fn(() => true);
-  const mockValidateForm = jest.fn<
-    string | null,
-    [ContentType[], FormResponse[]]
-  >(() => null);
   const mockClearProgressState = jest.fn();
 
   const defaultProps = {
@@ -67,7 +63,6 @@ describe("useFormSubmission", () => {
     questions: [mockQuestion],
     responses: mockResponses,
     checkIfQuestionShouldShow: mockCheckIfQuestionShouldShow,
-    validateForm: mockValidateForm,
     respondentInfo: mockRespondentInfo,
     clearProgressState: mockClearProgressState,
   };
@@ -127,20 +122,6 @@ describe("useFormSubmission", () => {
       expect(ApiRequest).not.toHaveBeenCalled();
     });
 
-    test("stops submission and sets error when validateForm fails", async () => {
-      mockValidateForm.mockReturnValueOnce("Question 1 is required");
-
-      const { result } = renderHook(() => useFormSubmission(defaultProps));
-
-      await act(async () => {
-        await result.current.handleSubmit();
-      });
-
-      expect(result.current.error).toBe("Question 1 is required");
-      expect(result.current.success).toBe(false);
-      expect(ApiRequest).not.toHaveBeenCalled();
-    });
-
     test("stops submission when no visible questions are answered and at least one is required", async () => {
       const { result } = renderHook(() =>
         useFormSubmission({
@@ -159,13 +140,55 @@ describe("useFormSubmission", () => {
       });
 
       expect(result.current.error).toBe(
-        "Please fill out at least the required fields before submitting",
+        "Please answer the required questions: Question 0",
       );
       expect(ApiRequest).not.toHaveBeenCalled();
     });
   });
 
   describe("Submission Handling", () => {
+    test("sends the answers on screen over the saved copy, which can be a second old", async () => {
+      (ApiRequest as jest.Mock).mockResolvedValue({ success: true, data: {} });
+      localStorage.setItem(
+        defaultProps.progressStorageKey,
+        JSON.stringify({
+          responses: [
+            { question: "q1", response: "old text" },
+            { question: "other-page", response: 3 },
+          ],
+        }),
+      );
+
+      const { result } = renderHook(() => useFormSubmission(defaultProps));
+      await act(async () => {
+        await result.current.handleSubmit();
+      });
+
+      expect((ApiRequest as jest.Mock).mock.calls[0][0].data.responseSet).toEqual([
+        { question: "q1", response: "Sample text response" },
+        { question: "other-page", response: 3 },
+      ]);
+    });
+
+    test("leaves out follow-ups that are hidden, and doesn't require them", async () => {
+      (ApiRequest as jest.Mock).mockResolvedValue({ success: true, data: {} });
+      const hidden: ContentType = { ...mockQuestion, _id: "q2", qIdx: 1 };
+      const { result } = renderHook(() =>
+        useFormSubmission({
+          ...defaultProps,
+          questions: [mockQuestion, hidden],
+          responses: [...mockResponses, { question: "q2", response: "left over" }],
+          checkIfQuestionShouldShow: (q) => q._id !== "q2",
+        }),
+      );
+      await act(async () => {
+        await result.current.handleSubmit();
+      });
+
+      expect((ApiRequest as jest.Mock).mock.calls[0][0].data.responseSet).toEqual(mockResponses);
+      expect(result.current.success).toBe(true);
+    });
+
     test("submits form successfully and cleans up progress state", async () => {
       const mockResultData = {
         maxScore: 100,

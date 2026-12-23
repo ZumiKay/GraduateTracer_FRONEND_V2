@@ -4,6 +4,7 @@ import SolutionInput from "./SolutionInput";
 import { ContentType } from "../../../types/Form.types";
 import ValidationIssueDisplay from "../ValidationIssueDisplay";
 import { getSolutionIssues } from "../../../utils/solutionValidation";
+import { SplitScoreInfo } from "../../../utils/splitScore";
 
 interface QuestionItemProps {
   question: ContentType;
@@ -16,6 +17,8 @@ interface QuestionItemProps {
   siblingScore?: number;
   childSiblingScore?: number;
   parentUseChildSum?: boolean;
+  parentUseSharedScore?: boolean;
+  splitScore?: SplitScoreInfo;
 }
 
 const QuestionItem = memo(
@@ -29,10 +32,11 @@ const QuestionItem = memo(
     isChildHasScore,
     childSiblingScore,
     parentUseChildSum,
+    parentUseSharedScore,
+    splitScore,
   }: QuestionItemProps) => {
     const isConditional = !!question.parentcontent;
 
-    // Recomputed from the current score/answer, so warnings clear as soon as they're fixed
     const issues = useMemo(() => getSolutionIssues(question), [question]);
 
     const handleUpdateContent = useCallback(
@@ -54,12 +58,7 @@ const QuestionItem = memo(
             Conditional Question - Shows when parent condition is met
           </div>
         )}
-        <Respondant_Question_Card
-          idx={idx}
-          content={question}
-          color={formColor}
-          isDisable={true}
-        />
+        <Respondant_Question_Card idx={idx} content={question} color={formColor} isDisable={true} />
         <SolutionInput
           key={`solution-${question._id || idx}-${idx}`}
           content={question}
@@ -69,6 +68,8 @@ const QuestionItem = memo(
           isBonusScore={isBonusScore}
           childSiblingScore={childSiblingScore}
           parentUseChildSum={parentUseChildSum}
+          parentUseSharedScore={parentUseSharedScore}
+          splitScore={splitScore}
           isChildHasScore={isChildHasScore}
         />
 

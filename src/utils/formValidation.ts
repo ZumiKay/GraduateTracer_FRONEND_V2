@@ -49,7 +49,9 @@ export const checkUnsavedQuestions = (
       curr.require !== prev.require ||
       curr.score !== prev.score ||
       curr.isBonusScore !== prev.isBonusScore ||
-      curr.useChildScoreSum !== prev.useChildScoreSum
+      curr.useChildScoreSum !== prev.useChildScoreSum ||
+      curr.useSharedScore !== prev.useSharedScore ||
+      curr.isStrictSharedScore !== prev.isStrictSharedScore
     ) {
       return true;
     }
